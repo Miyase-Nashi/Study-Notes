@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高频电子线路 · 期考复习指南</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2230;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-dim: #8b949e;
+    --accent: #58a6ff;
+    --accent2: #bc8cff;
+    --accent3: #79c0ff;
+    --green: #3fb950;
+    --yellow: #d29922;
+    --orange: #db6d28;
+    --red: #f85149;
+    --teal: #39d353;
+    --pink: #f778ba;
+    --font: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --mono: 'Consolas', 'Source Code Pro', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #1a1f2e 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 0 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(88,166,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .site-header .tag-line {
+    display: inline-block;
+    background: rgba(88,166,255,0.1);
+    border: 1px solid rgba(88,166,255,0.3);
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .site-header h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #58a6ff, #bc8cff, #79c0ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .site-header p {
+    color: var(--text-dim);
+    font-size: 14px;
+  }
+
+  /* ── Layout ── */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── TOC ── */
+  .toc-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin: 36px 0;
+  }
+  .toc-card h2 {
+    font-size: 1rem;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    transition: all .2s;
+  }
+  .toc-item:hover { border-color: var(--accent); color: var(--accent); background: rgba(88,166,255,0.05); }
+  .toc-num {
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; flex-shrink: 0;
+  }
+
+  /* ── Section ── */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 28px 0;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 22px 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-badge {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+    font-weight: 700;
+  }
+  .section-header h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .section-header .chapter-tag {
+    margin-left: auto;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+  }
+  .section-body { padding: 24px 28px; }
+
+  /* ── Blocks ── */
+  .block {
+    margin-bottom: 20px;
+  }
+  .block h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .block h3::before {
+    content: '';
+    display: inline-block;
+    width: 3px; height: 16px;
+    border-radius: 2px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  p { margin-bottom: 10px; color: var(--text); }
+
+  ul, ol { padding-left: 20px; margin-bottom: 10px; }
+  li { margin-bottom: 5px; color: var(--text); }
+  li::marker { color: var(--accent); }
+
+  /* ── Key Point Callout ── */
+  .callout {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    border-left: 3px solid;
+    font-size: 14px;
+  }
+  .callout-blue  { background: rgba(88,166,255,0.07);  border-color: var(--accent);  }
+  .callout-green { background: rgba(63,185,80,0.07);   border-color: var(--green);   }
+  .callout-yellow{ background: rgba(210,153,34,0.07);  border-color: var(--yellow);  }
+  .callout-red   { background: rgba(248,81,73,0.07);   border-color: var(--red);     }
+  .callout-pink  { background: rgba(247,120,186,0.07); border-color: var(--pink);    }
+  .callout-purple{ background: rgba(188,140,255,0.07); border-color: var(--accent2); }
+
+  .callout strong { display: block; margin-bottom: 4px; }
+
+  /* ── Formula Card ── */
+  .formula-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-family: var(--mono);
+    font-size: 14px;
+    overflow-x: auto;
+  }
+  .formula-card .formula-label {
+    font-family: var(--font);
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .formula-card .formula-body {
+    font-size: 15px;
+    color: var(--accent3);
+  }
+
+  /* ── Table ── */
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th {
+    background: var(--surface2);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  td {
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  /* ── Tag Pills ── */
+  .pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    margin: 0 3px 4px 0;
+  }
+  .pill-blue   { background: rgba(88,166,255,0.15);  color: var(--accent);  }
+  .pill-green  { background: rgba(63,185,80,0.15);   color: var(--green);   }
+  .pill-yellow { background: rgba(210,153,34,0.15);  color: var(--yellow);  }
+  .pill-red    { background: rgba(248,81,73,0.15);   color: var(--red);     }
+  .pill-purple { background: rgba(188,140,255,0.15); color: var(--accent2); }
+  .pill-pink   { background: rgba(247,120,186,0.15); color: var(--pink);    }
+
+  /* ── Compare Row ── */
+  .compare-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .compare-cell {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .compare-cell h4 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  @media (max-width: 600px) { .compare-row { grid-template-columns: 1fr; } }
+
+  /* ── Number Steps ── */
+  .steps { counter-reset: step; }
+  .step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .step:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .step-num {
+    counter-increment: step;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-content h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .step-content p  { font-size: 14px; color: var(--text-dim); margin: 0; }
+
+  /* ── Big Number ── */
+  .big-num-row {
+    display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0;
+  }
+  .big-num-card {
+    flex: 1; min-width: 120px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .big-num-card .num { font-size: 1.6rem; font-weight: 700; }
+  .big-num-card .label { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+
+  /* ── Separator ── */
+  .sep { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+  /* ── Exam Alert ── */
+  .exam-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: rgba(210,153,34,0.08);
+    border: 1px solid rgba(210,153,34,0.3);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .exam-alert .icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 36px 0 48px;
+    color: var(--text-dim);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+  }
+
+  /* Color overrides per chapter */
+  .ch0 .section-badge { background: rgba(188,140,255,0.15); color: var(--accent2); }
+  .ch0 .chapter-tag   { background: rgba(188,140,255,0.15); color: var(--accent2); }
+  .ch2 .section-badge { background: rgba(88,166,255,0.15);  color: var(--accent);  }
+  .ch2 .chapter-tag   { background: rgba(88,166,255,0.15);  color: var(--accent);  }
+  .ch3 .section-badge { background: rgba(63,185,80,0.15);   color: var(--green);   }
+  .ch3 .chapter-tag   { background: rgba(63,185,80,0.15);   color: var(--green);   }
+  .ch4 .section-badge { background: rgba(57,211,83,0.1);    color: var(--teal);    }
+  .ch4 .chapter-tag   { background: rgba(57,211,83,0.1);    color: var(--teal);    }
+  .ch5 .section-badge { background: rgba(219,109,40,0.15);  color: var(--orange);  }
+  .ch5 .chapter-tag   { background: rgba(219,109,40,0.15);  color: var(--orange);  }
+  .ch6 .section-badge { background: rgba(248,81,73,0.15);   color: var(--red);     }
+  .ch6 .chapter-tag   { background: rgba(248,81,73,0.15);   color: var(--red);     }
+  .ch7 .section-badge { background: rgba(247,120,186,0.15); color: var(--pink);    }
+  .ch7 .chapter-tag   { background: rgba(247,120,186,0.15); color: var(--pink);    }
+
+  .ch2 .block h3::before { background: var(--accent); }
+  .ch3 .block h3::before { background: var(--green); }
+  .ch4 .block h3::before { background: var(--teal); }
+  .ch5 .block h3::before { background: var(--orange); }
+  .ch6 .block h3::before { background: var(--red); }
+  .ch7 .block h3::before { background: var(--pink); }
+  .ch0 .block h3::before { background: var(--accent2); }
+
+  code {
+    background: var(--surface2);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 0.9em;
+    color: var(--accent3);
+  }
+
+  .divider-label {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 40px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .divider-label::before, .divider-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="container">
+    <div class="tag-line">期末考试 · 完整复习指南</div>
+    <h1>高频电子线路</h1>
+    <p>根据 2025 年期末复习提纲整理 · 零基础友好 · 覆盖全部考点</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- TOC -->
+  <div class="toc-card">
+    <h2>📋 目录导航</h2>
+    <div class="toc-grid">
+      <a class="toc-item" href="#ch0"><span class="toc-num" style="background:rgba(188,140,255,0.15);color:#bc8cff">🎯</span>零基础扫盲</a>
+      <a class="toc-item" href="#ch2"><span class="toc-num" style="background:rgba(88,166,255,0.15);color:#58a6ff">2</span>选频网络</a>
+      <a class="toc-item" href="#ch3"><span class="toc-num" style="background:rgba(63,185,80,0.15);color:#3fb950">3</span>高频小信号放大器</a>
+      <a class="toc-item" href="#ch4"><span class="toc-num" style="background:rgba(57,211,83,0.1);color:#39d353">4</span>非线性电路与混频器</a>
+      <a class="toc-item" href="#ch5"><span class="toc-num" style="background:rgba(219,109,40,0.15);color:#db6d28">5</span>高频功率放大器</a>
+      <a class="toc-item" href="#ch6"><span class="toc-num" style="background:rgba(248,81,73,0.15);color:#f85149">6</span>正弦波振荡器</a>
+      <a class="toc-item" href="#ch7"><span class="toc-num" style="background:rgba(247,120,186,0.15);color:#f778ba">7</span>调幅与解调</a>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ CH0 ══════════════════════════════ -->
+  <div class="divider-label">前置章节</div>
+  <div class="section ch0" id="ch0">
+    <div class="section-header">
+      <div class="section-badge">🎯</div>
+      <div>
+        <h2>零基础扫盲：这门课到底在研究什么？</h2>
+        <div style="font-size:13px;color:var(--text-dim);margin-top:4px">理解课程定位 · 建立宏观认知</div>
+      </div>
+      <span class="chapter-tag">导论</span>
+    </div>
+    <div class="section-body">
+
+      <div class="block">
+        <h3>🌐 一句话定位</h3>
+        <p>高频电子线路（又叫"高频电子技术"或"射频电路"）研究的是<strong>MHz 甚至 GHz 级别的无线电频段</strong>里的信号处理问题。你可以把它理解成：<em>无线通信系统的"内脏"课</em>。</p>
+        <p>简单类比：如果低频电路课是"学搭积木"，那高频电路课就是"学怎么用积木建一座无线电台"——从天线接收信号，到解出里面的声音/数据，全流程涉及的电路，都在这里。</p>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>📡 我们要解决的核心问题</h3>
+        <div class="callout callout-purple">
+          <strong>无线通信的本质矛盾</strong>
+          信息（声音、数据）是低频信号，而无线传播需要高频载波。高频电路课就是在解决"如何把低频信息搭上高频载波的'列车'传出去，再从'列车'上卸下来"这个问题。
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <h4>选频：从密密麻麻的无线电信号中挑出你要的那个频率</h4>
+              <p>对应 → 第2章 选频网络（谐振回路）</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <h4>放大：把微弱的天线接收信号放大到可用</h4>
+              <p>对应 → 第3章 高频小信号放大器</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <h4>变频：把接收到的高频信号转成方便处理的中频</h4>
+              <p>对应 → 第4章 混频器（非线性电路的核心应用）</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <h4>功率放大：把信号功率放大到足以发射出去</h4>
+              <p>对应 → 第5章 高频功率放大器（高效率是核心）</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <h4>产生载波：在特定频率上稳定地自激振荡</h4>
+              <p>对应 → 第6章 正弦波振荡器</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <h4>调制与解调：把信息"装进"和"取出"载波</h4>
+              <p>对应 → 第7章 调幅（AM）与检波</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>⚡ 高频电路的"特殊性"：为什么不能直接用低频方法？</h3>
+        <div class="callout callout-yellow">
+          <strong>频率高了，很多东西都变了</strong>
+          在低频（kHz以下）电路里，一根导线就是导线，电感很小可以忽略，电容很小可以忽略。但到了 MHz 级别，导线本身就有不可忽视的电感，电路板走线间有不可忽视的电容——这些"寄生参数"会严重干扰电路工作。
+        </div>
+        <ul>
+          <li><strong>分布参数效应</strong>：导线/元件尺寸接近波长，不能再用集总参数模型</li>
+          <li><strong>晶体管高频效应</strong>：PN结电容、渡越时间让管子在高频下增益大幅下降</li>
+          <li><strong>非线性效应被利用</strong>：混频、倍频、检波都故意用非线性！（低频里非线性是"敌人"，高频里是"工具"）</li>
+          <li><strong>阻抗匹配更关键</strong>：功率传输效率高度依赖前后级阻抗匹配</li>
+        </ul>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>🗺️ 课程全局地图</h3>
+        <div class="table-wrap">
+          <table>
+            <tr>
+              <th>章节</th>
+              <th>类比场景</th>
+              <th>核心指标/矛盾</th>
+              <th>考试偏重</th>
+            </tr>
+            <tr>
+              <td><span class="pill pill-blue">第2章</span>选频网络</td>
+              <td>收音机调台旋钮</td>
+              <td>选择性 vs 通频带</td>
+              <td>填空 · 选择</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-green">第3章</span>小信号放大</td>
+              <td>手机天线后的第一级放大</td>
+              <td>增益 vs 通频带</td>
+              <td>填空 · 选择 · 问答 · 计算</td>
+            </tr>
+            <tr>
+              <td><span class="pill" style="background:rgba(57,211,83,0.1);color:#39d353">第4章</span>混频器</td>
+              <td>把信号"搬家"到另一个频率</td>
+              <td>线性 vs 非线性分析</td>
+              <td>填空 · 选择 · 问答 · 计算</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-yellow">第5章</span>功率放大</td>
+              <td>发射机末级放大器</td>
+              <td>效率 vs 输出功率</td>
+              <td>填空 · 选择 · 问答 · 计算</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-red">第6章</span>振荡器</td>
+              <td>时钟晶振/本振</td>
+              <td>起振 · 平衡 · 稳定</td>
+              <td>填空 · 选择 · 问答</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-pink">第7章</span>调幅与解调</td>
+              <td>AM收音机的发射/接收</td>
+              <td>功率效率 · 失真条件</td>
+              <td>填空 · 选择 · 问答 · 计算</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>💡 学习建议</h3>
+        <div class="callout callout-blue">
+          <strong>第2章是基础中的基础！</strong>
+          谐振回路（选频网络）的概念在后面每一章都要用到——放大器里用它做负载、功放里用它滤波、振荡器里用它定频。先把第2章学扎实，后面会轻松很多。
+        </div>
+        <ul>
+          <li>🔑 核心公式不多，但要理解推导逻辑（不只是背）</li>
+          <li>🔑 重点掌握"矛盾对"：选择性↔通频带、增益↔带宽、效率↔功率</li>
+          <li>🔑 电路图中的谐振回路都画成并联RLC（除非特别说明串联），记住这个默认假设</li>
+          <li>🔑 每章题型提前知道，复习时针对性练习</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ CH2 ══════════════════════════════ -->
+  <div class="divider-label">正式章节</div>
+  <div class="section ch2" id="ch2">
+    <div class="section-header">
+      <div class="section-badge">2</div>
+      <div>
+        <h2>第2章 · 选频网络（谐振回路）</h2>
+        <div style="font-size:13px;color:var(--text-dim);margin-top:4px">全课程基础，后续章节频繁引用</div>
+      </div>
+      <span class="chapter-tag">填空 · 选择</span>
+    </div>
+    <div class="section-body">
+
+      <div class="exam-alert">
+        <span class="icon">📝</span>
+        <div>
+          <strong>考查形式：</strong>主要以填空题、选择题考查。第2章是全课程基础，后续每章都会用到本章的谐振回路知识。
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>1. 为什么需要谐振回路？</h3>
+        <p>想象你在一个嘈杂的大厅里，只想听某个人说话。谐振回路就是你的"耳朵滤波器"——只对某个特定频率<code>f₀</code>产生强烈响应，其他频率的信号被大幅衰减。这就是<strong>选频特性</strong>（也叫带通特性）。</p>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>2. 串联谐振回路</h3>
+        <p>电阻 R、电感 L、电容 C 串联成回路，加上电压源激励。</p>
+
+        <div class="formula-card">
+          <div class="formula-label">谐振频率</div>
+          <div class="formula-body">f₀ = 1 / (2π√(LC))，此时 ωL = 1/(ωC)，虚部为零</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-label">品质因数 Q（串联）</div>
+          <div class="formula-body">Q = ω₀L / R = 1/(ω₀CR) = (1/R)√(L/C)</div>
+        </div>
+
+        <div class="callout callout-blue">
+          <strong>串联谐振时的4个关键特性（必背）</strong>
+          <ol style="margin:8px 0 0 16px;">
+            <li>阻抗最小（Z = R，纯阻性）</li>
+            <li>电流最大（电压源激励下，I = V/R）</li>
+            <li>呈纯阻性（电感和电容的阻抗互相抵消）</li>
+            <li>电感和电容两端电压大小相等，且等于外加电压的 <strong>Q 倍</strong>：<code>U_L = U_C = QU</code></li>
+          </ol>
+        </div>
+
+        <div class="callout callout-yellow">
+          <strong>阻抗性质随频率变化规律</strong>
+          ω &lt; ω₀（低于谐振频率）→ 呈<strong>容性</strong>（1/ωC 较大）<br>
+          ω = ω₀（谐振频率）→ 呈<strong>纯阻性</strong><br>
+          ω &gt; ω₀（高于谐振频率）→ 呈<strong>感性</strong>（ωL 较大）
+        </div>
+
+        <div class="block" style="margin-top:16px;margin-bottom:0">
+          <h3>谐振曲线与选择性</h3>
+        </div>
+        <p><strong>Q值越高</strong>，谐振曲线越尖锐，对外加电压的选频作用越显著，选择性越好；但<strong>通频带越窄</strong>（二者矛盾）。</p>
+        <div class="formula-card">
+          <div class="formula-label">通频带（-3dB带宽）</div>
+          <div class="formula-body">BW₀.₇ = f₀ / Q  （单位Hz；Q越高，带宽越窄）</div>
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>3. 并联谐振回路</h3>
+        <p>电感 L（含内阻 r）与电容 C 并联，更接近实际高频电路的用法（接放大器负载）。</p>
+
+        <div class="compare-row">
+          <div class="compare-cell">
+            <h4 style="color:var(--accent)">并联谐振时的特性</h4>
+            <ul>
+              <li>阻抗<strong>最大</strong>（纯阻性）</li>
+              <li>电流源激励下，回路<strong>电压最大</strong></li>
+              <li>L、C 之间电流互相抵消，约等于外加电流的 Q 倍</li>
+            </ul>
+          </div>
+          <div class="compare-cell">
+            <h4 style="color:var(--green)">重要参数</h4>
+            <ul>
+              <li>无载 Q₀ = ω₀L / r（r是线圈内阻）</li>
+              <li>有载 Q_L（接入外部负载后 Q 下降）</li>
+              <li>谐振阻抗：R_p = Q₀ · ω₀L = L/(Cr)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout callout-purple">
+          <strong>B（电纳）视角下的阻抗规律</strong>
+          与串联刚好相反：ω &lt; ω₀ 呈感性，ω &gt; ω₀ 呈容性。
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>4. 回路抽头的阻抗变换（重点！）</h3>
+        <p>实际电路里，信号源或负载不直接接在谐振回路两端，而是接在回路的某个"抽头"上。抽头接入的目的：<strong>阻抗变换</strong>，让负载与回路匹配，以减小对回路 Q 值（选择性）的影响。</p>
+
+        <div class="callout callout-blue">
+          <strong>抽头等效总结（常考）</strong>
+          设 ac 为总回路两端点，ab 为抽头（b在ac之间），则：
+          <ul style="margin-top:6px">
+            <li>接入系数 n = U_ab / U_ac（抽头处电压 / 全部电压，n &lt; 1）</li>
+            <li>从抽头看进去的等效阻抗 ≈ n² × 总阻抗（<strong>接入阻抗被折算，变小</strong>）</li>
+            <li>从抽头看进去的等效电压 = n × 总电压（<strong>电压也变小</strong>）</li>
+          </ul>
+          💡 结论：<strong>抽头处看进去的阻抗和电压都比较小。</strong>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <tr><th>抽头类型</th><th>接入系数 n 的计算</th><th>应用场景</th></tr>
+            <tr>
+              <td>电感抽头</td>
+              <td>n = L₁ / (L₁ + L₂)（互感忽略时）</td>
+              <td>变压器耦合</td>
+            </tr>
+            <tr>
+              <td>电容抽头</td>
+              <td>n = C / (C₁ + C₂) 或 n = C₂/(C₁+C₂)（具体看电路）</td>
+              <td>电容分压器</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="callout callout-green" style="margin-top:14px">
+          <strong>三种去抽头方法（等效变换）</strong>
+          <ul style="margin-top:6px">
+            <li><strong>电阻去抽头</strong>：从抽头处看进去的等效电阻 R' = n² × R（阻抗被缩小为原来的 n² 倍）</li>
+            <li><strong>电流源去抽头</strong>：从抽头处看进去的等效电流源 I' = n × I（电流被缩小为原来的 n 倍）</li>
+            <li><strong>电容去抽头</strong>：从抽头处看进去的等效电容 C' 也按 n² 关系折算</li>
+          </ul>
+          💡 <strong>核心结论：</strong>抽头接入的本质是<strong>阻抗变换</strong>——负载不直接跨接在谐振回路两端，而是通过抽头接入，以减小对回路 Q 值的影响。<br>
+          💡 Rp（并联谐振阻抗）与 R（线圈内阻）的关系：<code>Rp = L/(Cr) = Q₀ω₀L</code>，Rp 是 L、C、R 共同作用呈现的外部效果。
+        </div>
+        <p style="color:var(--text-dim);font-size:13px">⚠️ 具体公式要结合第2章PPT中的具体电路图来记忆，不要死背，要理解接入系数的物理含义。</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ CH3 ══════════════════════════════ -->
+  <div class="section ch3" id="ch3">
+    <div class="section-header">
+      <div class="section-badge">3</div>
+      <div>
+        <h2>第3章 · 高频小信号放大器</h2>
+        <div style="font-size:13px;color:var(--text-dim);margin-top:4px">谐振放大器的核心指标与计算</div>
+      </div>
+      <span class="chapter-tag">填空 · 选择 · 问答 · 计算</span>
+    </div>
+    <div class="section-body">
+
+      <div class="exam-alert">
+        <span class="icon">📝</span>
+        <div>
+          <strong>考查重点：</strong>高频小信号放大器常用质量指标（电压增益、功率增益、通频带、插入损耗等）的<strong>计算方法</strong>。
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>1. 主要质量指标体系</h3>
+        <div class="big-num-row">
+          <div class="big-num-card">
+            <div class="num" style="color:var(--green)">Av</div>
+            <div class="label">电压增益</div>
+          </div>
+          <div class="big-num-card">
+            <div class="num" style="color:var(--green)">Ap</div>
+            <div class="label">功率增益</div>
+          </div>
+          <div class="big-num-card">
+            <div class="num" style="color:var(--green)">BW</div>
+            <div class="label">通频带</div>
+          </div>
+          <div class="big-num-card">
+            <div class="num" style="color:var(--green)">Kr</div>
+            <div class="label">矩形系数</div>
+          </div>
+          <div class="big-num-card">
+            <div class="num" style="color:var(--green)">NF</div>
+            <div class="label">噪声系数</div>
+          </div>
+        </div>
+
+        <div class="callout callout-green">
+          <strong>两对核心矛盾（必须理解）</strong>
+          <ul style="margin-top:6px">
+            <li>⚔️ <strong>带宽 vs 增益</strong>：增益越高，通频带越窄（单调谐回路）</li>
+            <li>⚔️ <strong>选择性 vs 通频带</strong>：选择性越好（矩形系数接近1），通频带就越窄</li>
+          </ul>
+        </div>
+
+        <div class="callout callout-yellow" style="margin-top:12px">
+          <strong>工作稳定性（常考概念）</strong>
+          高频放大器因晶体管内部反馈（y_re 反向传输导纳），输出信号会反馈到输入端，可能造成<strong>自激振荡</strong>，使放大器无法正常工作。<br>
+          <strong>稳定系数 S</strong> 是衡量稳定性的指标。提高稳定性的常用方法：<strong>中和法</strong>（外加反馈抵消内部反馈）和<strong>失配法</strong>（故意使输入/输出阻抗不匹配以降低增益来换取稳定）。
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>2. 晶体管高频等效电路（y参数）</h3>
+        <p>在高频下，晶体管不能用简单的 β 模型，要用<strong>y参数（导纳参数）等效电路</strong>来描述。这是因为晶体管内部的电容效应在高频下不可忽略。</p>
+
+        <div class="table-wrap">
+          <table>
+            <tr><th>参数</th><th>含义</th><th>测量条件</th></tr>
+            <tr><td><code>y_ie</code></td><td>输入导纳（输入短路时的输入导纳）</td><td>输出短路（v_CE=0）</td></tr>
+            <tr><td><code>y_re</code></td><td>反向传输导纳（输出短路时的反向传输导纳）</td><td>输入短路（v_BE=0）</td></tr>
+            <tr><td><code>y_fe</code></td><td>正向传输导纳（输出短路时的正向传输导纳）</td><td>输出短路（v_CE=0）</td></tr>
+            <tr><td><code>y_oe</code></td><td>输出导纳（输入短路时的输出导纳）</td><td>输入短路（v_BE=0）</td></tr>
+          </table>
+        </div>
+
+        <div class="callout callout-yellow">
+          <strong>晶体管高频特性参数</strong>
+          <ul style="margin-top:6px">
+            <li><strong>截止频率 fβ</strong>：电流增益 β 下降 3dB 的频率</li>
+            <li><strong>特征频率 fT</strong>：β = 1 时的频率（工程上最常用）</li>
+            <li><strong>最高振荡频率 fmax</strong>：功率增益等于1时的频率</li>
+            <li>三者大小关系：fβ &lt; fT &lt; fmax</li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>3. 单调谐回路谐振放大器</h3>
+        <p>用<strong>一个谐振回路</strong>作为放大器的集电极负载，既实现放大，又实现选频。</p>
+
+        <div class="formula-card">
+          <div class="formula-label">谐振电压增益</div>
+          <div class="formula-body">Av₀ = -y_fe · Z_p = -y_fe / (g_p + g_L)</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-label">通频带</div>
+          <div class="formula-body">BW₀.₇ = (g_p + g_L) / (2π · C_Σ)  = f₀ / Q_L</div>
+        </div>
+        <p style="color:var(--text-dim);font-size:13px">其中 g_p 为谐振回路的谐振电导，g_L 为等效负载电导（包含负载和下一级的影响）。</p>
+
+        <div class="callout callout-blue">
+          <strong>增益-带宽积是常数！</strong>
+          |Av₀| × BW₀.₇ = |y_fe| / (2πC_Σ) = 常数<br>
+          这意味着：想提高增益，带宽就会降低；想拓宽带宽，增益就会降低。二者只能折中。
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>4. 多级单调谐回路谐振放大器</h3>
+        <p>把 m 级相同的单调谐放大器串联，增益相乘，但每级都压缩带宽。</p>
+
+        <div class="formula-card">
+          <div class="formula-label">m级放大器总通频带</div>
+          <div class="formula-body">BW_m = BW₁ · √(2^(1/m) - 1)</div>
+        </div>
+
+        <div class="callout callout-yellow">
+          <strong>直观理解</strong>
+          每加一级放大器，总通频带都会<strong>缩窄</strong>。m=2 时，总带宽约为单级的 0.64 倍；m=3 时约为 0.51 倍。级数越多，带宽越窄。
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-label">矩形系数（选择性指标）</div>
+          <div class="formula-body">Kr = BW₀.₁ / BW₀.₇ ≥ 1，理想值=1（矩形滤波器）；单调谐实际值约9.95</div>
+        </div>
+        <p>矩形系数越接近1，选择性越好（过渡带越陡峭，越接近理想矩形频率特性）。</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ CH4 ══════════════════════════════ -->
+  <div class="section ch4" id="ch4">
+    <div class="section-header">
+      <div class="section-badge">4</div>
+      <div>
+        <h2>第4章 · 非线性电路分析与混频器</h2>
+        <div style="font-size:13px;color:var(--text-dim);margin-top:4px">故意利用非线性来实现频率搬移</div>
+      </div>
+      <span class="chapter-tag">填空 · 选择 · 问答 · 计算</span>
+    </div>
+    <div class="section-body">
+
+      <div class="exam-alert">
+        <span class="icon">📝</span>
+        <div>
+          <strong>考查重点：</strong>非线性电路分析法（幂级数法/折线法）、混频器的工作原理。
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>1. 非线性电路——高频电路的"秘密武器"</h3>
+        <p>低频模拟电路追求"线性放大"，非线性是要避免的失真源。<strong>但在高频电路里，非线性是被刻意利用的！</strong>混频、倍频、检波全都依赖非线性器件的特性。</p>
+
+        <div class="callout callout-teal" style="background:rgba(57,211,83,0.07);border-color:#39d353;">
+          <strong>非线性的数学本质</strong>
+          非线性器件的电流-电压关系可以用泰勒级数展开：<br>
+          <code>i = a₀ + a₁v + a₂v² + a₃v³ + ···</code><br>
+          当输入是两个不同频率的信号时，高次项会产生大量<strong>组合频率</strong>（f₁±f₂, 2f₁, 2f₂, ...），混频就是利用这些组合频率来工作的。
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>2. 非线性分析方法</h3>
+        <div class="compare-row">
+          <div class="compare-cell">
+            <h4 style="color:var(--teal)">📐 幂级数法</h4>
+            <ul>
+              <li>用泰勒级数将器件特性曲线在某工作点展开</li>
+              <li>适合小信号非线性分析</li>
+              <li>能精确计算各次谐波和互调分量的幅度</li>
+              <li>计算繁琐，适合精度要求高的场合</li>
+            </ul>
+          </div>
+          <div class="compare-cell">
+            <h4 style="color:var(--teal)">📏 折线法</h4>
+            <ul>
+              <li>把曲线近似为若干首尾相接的线段</li>
+              <li>适合大信号非线性分析（如功放）</li>
+              <li>计算简便，在工程分析中更常用</li>
+              <li>精度不如幂级数法，但物理图像清晰</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>3. 混频器的工作原理</h3>
+        <p>混频器的作用：将输入射频信号 <code>f_RF</code> 与本振信号 <code>f_LO</code> 相乘，得到中频信号 <code>f_IF</code>。</p>
+
+        <div class="formula-card">
+          <div class="formula-label">混频关系（超外差接收机）</div>
+          <div class="formula-body">f_IF = |f_LO - f_RF|  （中频 = 本振频率 - 射频频率）</div>
+        </div>
+
+        <div class="callout callout-blue">
+          <strong>为什么需要混频？（超外差原理）</strong>
+          直接在射频频率上放大和处理信号很困难（频率越高，增益越低，选择性越差）。通过混频将任意射频信号都<strong>变换到固定的中频</strong>（如 455kHz 或 10.7MHz），然后在中频上做高质量的放大和滤波，这就是超外差接收机的核心思想。
+        </div>
+
+        <div class="callout callout-yellow">
+          <strong>镜频干扰</strong>
+          f_image = f_LO + f_IF（镜像频率）也会与本振混频得到 f_IF，造成干扰。<br>
+          解决方法：在混频前用预选滤波器（天线回路）滤除镜频。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ CH5 ══════════════════════════════ -->
+  <div class="section ch5" id="ch5">
+    <div class="section-header">
+      <div class="section-badge">5</div>
+      <div>
+        <h2>第5章 · 高频功率放大器</h2>
+        <div style="font-size:13px;color:var(--text-dim);margin-top:4px">丙类（C类）工作，效率为王</div>
+      </div>
+      <span class="chapter-tag">填空 · 选择 · 问答 · 计算</span>
+    </div>
+    <div class="section-body">
+
+      <div class="exam-alert">
+        <span class="icon">📝</span>
+        <div>
+          <strong>考查重点：</strong>谐振功率放大器工作原理、折线近似分析法（欠压/过压/临界三种工作状态的特点）。
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>1. 为什么高频功放要工作在丙类？</h3>
+        <p>甲类放大器（A类）效率最高只有50%；乙类（B类）约78%；丙类（C类）可达78%以上，理论上可以无限趋近100%（但输出功率也随之趋向零）。</p>
+
+        <div class="callout callout-orange" style="background:rgba(219,109,40,0.08);border-color:#db6d28;">
+          <strong>丙类工作的关键特点</strong>
+          <ul style="margin-top:6px">
+            <li>基极偏置电压 <code>V_BB</code> &lt; 截止电压 <code>V_BZ</code>，晶体管只在信号正半周的一部分时间导通</li>
+            <li>集电极电流是<strong>尖顶余弦脉冲</strong>（不是完整正弦波）</li>
+            <li>通角 θc（半流通角）< 90°，通常取 70° 左右（效率与功率的折中最优点）</li>
+            <li>输出回路用 LC 谐振回路滤除谐波，获得纯净正弦输出</li>
+          </ul>
+        </div>
+
+        <div class="callout callout-blue">
+          <strong>为什么输出是连续正弦波，而集电极电流是脉冲？</strong>
+          两种理解方式：
+          <ol style="margin:6px 0 0 16px;">
+            <li><strong>频谱角度</strong>：集电极脉冲含有基频分量 Icm1·cosωt，经LC谐振回路滤除其他分量，剩下基频正弦波</li>
+            <li><strong>储能角度</strong>：LC谐振回路具有储能特性。脉冲期间回路存储能量，截止期间回路释放能量，C上电压不能突变，维持振荡连续性</li>
+          </ol>
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>2. 折线近似分析法与关键公式</h3>
+
+        <div class="formula-card">
+          <div class="formula-label">集电极效率</div>
+          <div class="formula-body">ηc = P_out / P_DC = (1/2 · Icm1 · Vcm) / (I_DC · V_CC) = ξ · α₁(θc) / [2 · α₀(θc)]</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-label">直流电源功率</div>
+          <div class="formula-body">P_DC = V_CC · I_DC = V_CC · Icmax · α₀(θc)</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-label">输出交流功率</div>
+          <div class="formula-body">P_out = (1/2) · Icm1 · Vcm = (1/2) · Icm1² · R_p</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-label">集电极耗散功率</div>
+          <div class="formula-body">P_c = P_DC - P_out（效率越高，P_c 越小，管子越凉快）</div>
+        </div>
+
+        <p style="color:var(--text-dim);font-size:13px">其中 α₀(θc) 是直流分解系数，α₁(θc) 是基波分解系数，ξ = Vcm/V_CC 是集电极电压利用系数。</p>
+
+        <div class="callout callout-yellow">
+          <strong>最佳通角为什么取 70°？</strong>
+          θc 越大 → 趋向甲类，效率太低；θc 越小 → 效率虽高，但脉冲幅度太小，输出功率绝对值太小。根据实验折中，人们通常取 <strong>θc ≈ 70°</strong> 作为最佳值，此时 α₁(θc) 最大（约0.436），功率与效率综合最优。
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>3. 三种工作状态（核心考点！）</h3>
+        <p>高频功放的工作状态由四个参数决定：<strong>R_p（等效负载）、V_BB（基极偏置）、Vbm（激励电压幅度）、V_CC（集电极电源）</strong>。</p>
+
+        <div class="table-wrap">
+          <table>
+            <tr>
+              <th>工作状态</th>
+              <th>特征</th>
+              <th>集电极电流 iC 波形</th>
+              <th>P_out</th>
+              <th>ηc</th>
+              <th>P_c（耗散）</th>
+              <th>应用</th>
+            </tr>
+            <tr>
+              <td><span class="pill pill-green">临界状态</span></td>
+              <td>V_CEmin ≈ V_CE(sat)，刚好到饱和边界</td>
+              <td>尖顶余弦脉冲（完整）</td>
+              <td><strong>最大</strong></td>
+              <td>较高</td>
+              <td>较小</td>
+              <td>发射机末级</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-yellow">欠压状态</span></td>
+              <td>V_CEmin 偏大，未到饱和</td>
+              <td>尖顶余弦脉冲（幅度受 V_CE 影响小）</td>
+              <td>较小</td>
+              <td>低</td>
+              <td><strong>最大</strong></td>
+              <td>中间级</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-red">过压状态</span></td>
+              <td>V_CEmin 很小，进入饱和区，电流有凹陷</td>
+              <td>中间有凹陷的脉冲（顶部被压）</td>
+              <td>较小</td>
+              <td><strong>最高</strong></td>
+              <td>较小</td>
+              <td>高效率场合</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-cell">
+            <h4 style="color:var(--yellow)">欠压状态的特点</h4>
+            <ul>
+              <li>"恒流"特性：V_CE 变化时，Icm1 基本不变</li>
+              <li>效率低，P_c 大（管子发烫，危险）</li>
+              <li>Vcm 变化时，P_out 变化</li>
+            </ul>
+          </div>
+          <div class="compare-cell">
+            <h4 style="color:var(--red)">过压状态的特点</h4>
+            <ul>
+              <li>"恒压"特性：Vcm ≈ V_CC（集电极电压利用系数接近1）</li>
+              <li>效率最高，但 P_out 绝对值偏小</li>
+              <li>Vcm 变化时，Icm1 变化</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>4. 各参数变化对工作状态的影响</h3>
+        <div class="callout callout-blue">
+          <strong>动态特性曲线与负载特性</strong>
+          高频功放的动态特性曲线是交流负载线，它描述了<strong>集电极电压 v_CE 与集电极电流 i_C 在信号周期内的关系</strong>。
+          <ul style="margin-top:6px">
+            <li><strong>负载特性曲线</strong>：改变 R_p（等效负载），得到 i_C 的脉冲波形变化规律（欠压→临界→过压）</li>
+            <li>R_p 增大 → 负载线斜率变缓 → 从欠压走向临界再走向过压</li>
+            <li>R_p 减小 → 负载线斜率变陡 → 从过压走向临界再走向欠压</li>
+          </ul>
+        </div>
+        <div class="callout callout-blue" style="margin-top:12px;">
+          <strong>记忆规律（参数增大时的状态变化方向）</strong>
+          <ul style="margin-top:6px">
+            <li><strong>R_p 增大</strong>：临界 → 过压（负载增大，电压上升，进入过压）</li>
+            <li><strong>R_p 减小</strong>：临界 → 欠压</li>
+            <li><strong>V_CC 减小</strong>：欠压 → 过压（电源电压降低）</li>
+            <li><strong>Vbm 增大</strong>（激励增大）：欠压 → 临界 → 过压</li>
+            <li><strong>V_BB 增大</strong>（基极偏置正移）：欠压 → 临界 → 过压</li>
+          </ul>
+        </div>
+
+        <div class="callout callout-red">
+          <strong>回路失谐的危险！</strong>
+          如果LC回路失谐：1）滤波器中心偏移，输出波形失真；2）从晶体管角度看，失谐相当于 R_p 降低，功放可能进入欠压状态，P_c 急剧增大，<strong>晶体管可能因功率过大而烧毁</strong>！
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ CH6 ══════════════════════════════ -->
+  <div class="section ch6" id="ch6">
+    <div class="section-header">
+      <div class="section-badge">6</div>
+      <div>
+        <h2>第6章 · 正弦波振荡器</h2>
+        <div style="font-size:13px;color:var(--text-dim);margin-top:4px">正反馈自激，三端电路判断</div>
+      </div>
+      <span class="chapter-tag">填空 · 选择 · 问答</span>
+    </div>
+    <div class="section-body">
+
+      <div class="exam-alert">
+        <span class="icon">📝</span>
+        <div>
+          <strong>考查重点：</strong>反馈型振荡器起振/平衡/稳定条件、电感/电容三端振荡器的判断与计算。
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>1. 振荡器的基本概念</h3>
+        <p>振荡器是一种<strong>不需要外部输入信号，自己就能输出稳定正弦波的电路</strong>。它的核心是利用<strong>正反馈</strong>：放大器输出的一部分信号反馈回输入端，且相位和幅度恰好满足自激条件。</p>
+        <div class="callout callout-red">
+          <strong>类比记忆</strong>
+          麦克风放在音箱旁边会"啸叫"，就是正反馈自激振荡。振荡器就是把这个"受控"利用起来，产生我们想要频率的稳定正弦波。
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>2. 振荡器起振、平衡、稳定条件（重要知识点！）</h3>
+
+        <div class="table-wrap">
+          <table>
+            <tr><th>状态</th><th>振幅条件</th><th>相位条件</th><th>物理含义</th></tr>
+            <tr>
+              <td><span class="pill pill-green">起振（由静到动）</span></td>
+              <td>|AF| &gt; 1（小信号时）</td>
+              <td>相移 = 0°（或360°的整数倍）</td>
+              <td>开路增益大于1，信号能越来越大</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-yellow">平衡（振幅恒定）</span></td>
+              <td>|AF| = 1（大信号时）</td>
+              <td>相移 = 0°</td>
+              <td>增益因非线性下降到恰好等于1，幅度稳定</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-blue">稳定（维持平衡）</span></td>
+              <td>dA/dU &lt; 0（幅度有负反馈特性）</td>
+              <td>相位稳定</td>
+              <td>受扰后能自动恢复到平衡点</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="callout callout-purple">
+          <strong>为什么振幅能自动稳定？</strong>
+          起振时 |AF| &gt; 1，振幅越来越大；随着振幅增大，晶体管进入非线性区，等效跨导下降，导致 A 减小；最终 |AF| = 1 时达到平衡。这是<strong>软限幅稳幅</strong>机制。
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>3. 三端式振荡器相位判断准则（必背）</h3>
+
+        <div class="callout callout-red">
+          <strong>三端式振荡器组成法则</strong>
+          设三个元件分别接在晶体管的 E（发射极）、B（基极）、C（集电极）三端之间：<br>
+          <ul style="margin-top:8px">
+            <li>从 B 到 E 之间（反馈元件）的电抗 <code>X_BE</code> 和从 C 到 E 之间（输出元件）的电抗 <code>X_CE</code>，<strong>性质相同</strong>（同为感性或同为容性）</li>
+            <li>从 B 到 C 之间（谐振元件）的电抗 <code>X_BC</code>，与 X_BE、X_CE 性质<strong>相反</strong></li>
+          </ul>
+          满足此条件的电路才能振荡（相位条件满足）。
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-cell">
+            <h4 style="color:var(--red)">📻 电感反馈三端振荡器（哈特莱Hartley）</h4>
+            <ul>
+              <li>X_BE 和 X_CE 是<strong>电感</strong>，X_BC 是<strong>电容</strong></li>
+              <li>反馈系数 F = L₁ / (L₁ + L₂)（考虑互感时复杂）</li>
+              <li><strong>优点</strong>：L₁、L₂ 间有互感，反馈强，容易起振；调节电容 C 可方便改变频率</li>
+              <li><strong>缺点</strong>：反馈经由电感，对高次谐波阻抗大，反馈强，<strong>波形失真较大</strong>；频率不能做得太高</li>
+            </ul>
+          </div>
+          <div class="compare-cell">
+            <h4 style="color:var(--red)">📻 电容反馈三端振荡器（科皮兹Colpitts）</h4>
+            <ul>
+              <li>X_BE 和 X_CE 是<strong>电容</strong>（C₁、C₂），X_BC 是<strong>电感</strong> L</li>
+              <li>反馈系数 F = C₁ / (C₁ + C₂)（或 C₂/总，具体看电路图方向）</li>
+              <li><strong>优点</strong>：电容对高次谐波阻抗小，高次谐波反馈少，<strong>波形好</strong>；频率稳定度高；工作频率可做得很高（甚至GHz）</li>
+              <li><strong>缺点</strong>：调节频率时（改变 C₁/C₂），反馈系数也会改变</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>4. 谐振回路的相频特性与频率稳定</h3>
+        <p>振荡频率由<strong>相位平衡条件</strong>精确决定。谐振回路的相频特性越陡峭（Q 值越高），外部扰动对振荡频率的影响越小，频率稳定度越高。</p>
+
+        <div class="callout callout-yellow">
+          <strong>电容反馈振荡器提高频稳的技巧</strong>
+          适当<strong>加大回路的电容量</strong>（C₁、C₂增大），可以减小晶体管内部不稳定电容对振荡频率的相对影响，提高频率稳定度。但 C 过大会降低回路 Q 值，需折中。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ CH7 ══════════════════════════════ -->
+  <div class="section ch7" id="ch7">
+    <div class="section-header">
+      <div class="section-badge">7</div>
+      <div>
+        <h2>第7章 · 调幅（AM）与解调</h2>
+        <div style="font-size:13px;color:var(--text-dim);margin-top:4px">AM各类型 · 包络检波失真条件 · 同步检波</div>
+      </div>
+      <span class="chapter-tag">填空 · 选择 · 问答 · 计算</span>
+    </div>
+    <div class="section-body">
+
+      <div class="exam-alert">
+        <span class="icon">📝</span>
+        <div>
+          <strong>考查重点：</strong>标准AM波特点和功率关系、包络检波电路的失真条件（两种失真的判断与避免）、SSB信号特点与产生方法、同步检波原理。
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>1. 调幅波的四种类型（对比理解）</h3>
+        <div class="table-wrap">
+          <table>
+            <tr>
+              <th>类型</th>
+              <th>英文缩写</th>
+              <th>是否含载波</th>
+              <th>带宽</th>
+              <th>解调方式</th>
+              <th>优缺点</th>
+            </tr>
+            <tr>
+              <td>标准调幅（普通AM）</td>
+              <td>AM</td>
+              <td>✅ 含强载波</td>
+              <td>2W（W=调制信号带宽）</td>
+              <td>包络检波（简单）</td>
+              <td>接收简单；功率浪费在载波上</td>
+            </tr>
+            <tr>
+              <td>抑制载波双边带</td>
+              <td>DSB-SC</td>
+              <td>❌ 无载波</td>
+              <td>2W</td>
+              <td>同步检波</td>
+              <td>节省功率；需要同步载波，设备复杂</td>
+            </tr>
+            <tr>
+              <td>单边带</td>
+              <td>SSB</td>
+              <td>❌ 无载波无一个边带</td>
+              <td>W</td>
+              <td>同步检波</td>
+              <td>节省功率和频带；设备最复杂</td>
+            </tr>
+            <tr>
+              <td>残留边带</td>
+              <td>VSB</td>
+              <td>❌ 无载波，一个边带保留小部分</td>
+              <td>略大于W</td>
+              <td>同步检波</td>
+              <td>折中方案，用于电视图像信号</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>2. 标准调幅波详解</h3>
+        <div class="formula-card">
+          <div class="formula-label">标准AM波电压表达式</div>
+          <div class="formula-body">v_AM(t) = V₀(1 + ma·cosΩt)·cos(ω₀t)<br>= V₀·cos(ω₀t) + (maV₀/2)·cos[(ω₀+Ω)t] + (maV₀/2)·cos[(ω₀-Ω)t]</div>
+        </div>
+        <p style="color:var(--text-dim);font-size:13px">其中 V₀ 是载波幅度，ma 是调幅系数（调制度）0 &lt; ma ≤ 1，Ω 是调制信号角频率，ω₀ 是载波角频率。</p>
+
+        <div class="callout callout-pink">
+          <strong>标准AM波的功率关系（重要考点）</strong>
+          输出功率由三部分组成（输出到电阻R上）：
+          <ul style="margin-top:8px">
+            <li>载波功率：P_C = V₀² / (2R)</li>
+            <li>上边频功率：P_USB = (maV₀)² / (8R) = P_C · ma² / 4</li>
+            <li>下边频功率：P_LSB = P_USB（与上边频相等）</li>
+            <li>总功率：P_T = P_C(1 + ma²/2)</li>
+            <li>信息功率 / 总功率 = ma² / (2 + ma²) — 当ma=1时仅约1/3，效率很低！</li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>3. 单边带（SSB）信号</h3>
+        <p>SSB 只保留一个边带（上边带 USB 或下边带 LSB），既节省功率又节省频带，是最高效的调幅方式。</p>
+
+        <div class="callout callout-pink">
+          <strong>SSB 的优点（重要）</strong>
+          <ul style="margin-top:6px">
+            <li>节省功率：没有载波，有用信息功率是100%</li>
+            <li>节省频带：带宽只有AM的一半</li>
+          </ul>
+          <strong>SSB 的缺点</strong>
+          <ul style="margin-top:4px">
+            <li>需要<strong>同步解调</strong>，接收机必须产生与发射载波严格同频同相的本地载波，成本较高</li>
+          </ul>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <tr><th>SSB 产生方法</th><th>原理</th><th>特点</th></tr>
+            <tr><td>滤波器法</td><td>先产生DSB，再用带通滤波器滤除一个边带</td><td>简单，但滤波器要求高</td></tr>
+            <tr><td>相移法</td><td>利用两路相移信号相加/相减实现边带抵消</td><td>不需要高Q滤波器</td></tr>
+            <tr><td>修正移相滤波法</td><td>相移法与滤波器法结合</td><td>折中方案，实用</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>4. 包络检波器（重点！失真条件必考）</h3>
+        <p>包络检波适用于标准AM波（含载波，调制度 ma &lt; 1）。电路由<strong>二极管 VD + 并联 RC 低通滤波</strong>组成。</p>
+
+        <div class="callout callout-pink">
+          <strong>检波质量指标</strong>
+          <ul style="margin-top:6px">
+            <li><strong>检波效率（电压传输系数）Kd</strong>：输出低频电压 / 输入AM波包络幅度，越大越好</li>
+            <li><strong>等效输入电阻 Rid</strong>：检波器呈现给前级的阻抗</li>
+          </ul>
+          为提高检波效率和滤波效果，希望 RC 较大（C 越大高频滤波越好），但 RC 过大会产生失真！
+        </div>
+
+        <div class="block" style="margin-top:16px;margin-bottom:0">
+          <h3>两种失真及避免条件（必背）</h3>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-cell">
+            <h4 style="color:var(--red)">⚠️ 惰性失真（对角线失真）</h4>
+            <p style="font-size:13px"><strong>原因：</strong>RC 放电时间常数过大，电容放电速度跟不上包络下降速度，输出电压追不上包络下降。</p>
+            <p style="font-size:13px"><strong>条件（产生失真）：</strong></p>
+            <div class="formula-card" style="margin:6px 0;padding:10px;">
+              <div class="formula-body" style="font-size:13px">RC &gt; √(1-ma²) / (Ω·ma)  → 会产生失真</div>
+            </div>
+            <p style="font-size:13px"><strong>避免条件：</strong> RC ≤ √(1-ma²) / (Ω·ma)</p>
+            <p style="font-size:13px">直观理解：在任何时刻，C 的放电速率 ≥ AM包络下降速率</p>
+          </div>
+          <div class="compare-cell">
+            <h4 style="color:var(--red)">⚠️ 负峰切割失真（底部切割失真）</h4>
+            <p style="font-size:13px"><strong>原因：</strong>检波后输出端接有耦合电容 Cd，Cd 两端直流电压 U_DC 对检波二极管形成反偏，当AM包络负峰值低于 U_DC 在 R 上的分压时，二极管截止，产生失真。</p>
+            <p style="font-size:13px"><strong>避免条件：</strong></p>
+            <div class="formula-card" style="margin:6px 0;padding:10px;">
+              <div class="formula-body" style="font-size:13px">V₀(1 - ma) ≥ U_DC × R/(R+R_L)<br>等价于：ma ≤ R_L / (R + R_L) = R_Ω / R</div>
+            </div>
+            <p style="font-size:13px">其中 R_Ω = R // R_L（交流负载），R 为直流负载。R_L 越小（后级阻抗越小），越容易产生失真。</p>
+          </div>
+        </div>
+
+        <div class="callout callout-yellow" style="margin-top:16px;">
+          <strong>记忆口诀</strong>
+          惰性失真：RC太大，电容放不够快，跟不上包络下滑<br>
+          负峰切割：后级R太小（负载太重），偏置电压把二极管顶死了
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>5. 线性失真与频率失真（常考！）</h3>
+        <p>除了惰性失真和负峰切割失真，包络检波器还可能出现另外两种失真：</p>
+
+        <div class="compare-row">
+          <div class="compare-cell">
+            <h4 style="color:var(--pink)">📏 线性失真（非线性失真）</h4>
+            <p style="font-size:13px"><strong>原因：</strong>二极管导通时的特性不是理想的线性，检波输出的低频成分可能不只含Ω分量，造成波形失真。</p>
+            <p style="font-size:13px"><strong>改善方法：</strong>增大负载电阻 <code>R</code>，使二极管的等效工作曲线被拉伸接近于直线，非线性减弱，波形改善。</p>
+          </div>
+          <div class="compare-cell">
+            <h4 style="color:var(--pink)">📡 频率失真</h4>
+            <p style="font-size:13px"><strong>原因：</strong>两个电容取值不当——滤波电容 <code>C</code> 过大使得Ω频率被C短路，或耦合电容 <code>Cc</code> 过小使得Ω频率被Cc阻止。</p>
+            <p style="font-size:13px"><strong>避免条件：</strong>Ω频率在C上产生的阻抗远大于R，且在Cc上产生的阻抗远小于R_L。即保证音频范围内的幅频特性平坦。</p>
+          </div>
+        </div>
+
+        <div class="callout callout-purple">
+          <strong>四种失真总结</strong>
+          <ul style="margin-top:6px">
+            <li>🔴 <strong>惰性失真</strong>：RC时间常数过大 → 放电跟不上包络下降</li>
+            <li>🔴 <strong>负峰切割失真</strong>：交流负载 &lt; 直流负载 → 偏置电压使二极管截止</li>
+            <li>🟡 <strong>线性失真</strong>：二极管非线性 → 增大R改善线性度</li>
+            <li>🟡 <strong>频率失真</strong>：耦合/滤波电容不当 → 保证音频范围幅频平坦</li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="block">
+        <h3>6. 同步检波</h3>
+        <p>用于对<strong>载波被抑制</strong>的双边带（DSB）或单边带（SSB）信号进行解调。必须在接收端产生一个与发射载波<strong>严格同频同相</strong>的恢复载波，才能正确还原调制信号。包络检波<strong>不能</strong>用于DSB和SSB——因为这两种信号的包络不能直接反映调制信号。</p>
+
+        <div class="callout callout-blue">
+          <strong>同步检波原理</strong>
+          DSB信号 × 恢复载波 = 低频调制信号（有用）+ 二倍载频分量（通过低通滤波器滤除）<br>
+          这本质上是又做了一次混频，把中频"搬"到低频，然后滤波取出。
+        </div>
+
+        <div class="callout callout-purple">
+          <strong>同步检波 vs 包络检波</strong>
+          <ul style="margin-top:6px">
+            <li>包络检波：只能用于AM（含载波），实现简单，成本低</li>
+            <li>同步检波：可用于AM、DSB、SSB，功能强大，但需要载波同步恢复电路，复杂</li>
+            <li>包络检波无法用于DSB和SSB，因为这两种信号的包络不能直接反映调制信号</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
+  <div class="divider-label">Good Luck! 💪</div>
+  <div class="toc-card" style="text-align:center">
+    <h2 style="margin-bottom:16px">🎯 考前最后确认清单</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;text-align:left">
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;font-size:14px">
+        <strong style="color:var(--accent)">第2章 ✅</strong><br>
+        □ 串/并联谐振4个特性<br>
+        □ Q值与通频带的反比关系<br>
+        □ 抽头接入系数 n 的物理含义
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;font-size:14px">
+        <strong style="color:var(--green)">第3章 ✅</strong><br>
+        □ y参数4个量的含义<br>
+        □ 增益-带宽积为常数<br>
+        □ m级放大器带宽公式<br>
+        □ 工作稳定性（中和法/失配法）
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;font-size:14px">
+        <strong style="color:var(--teal)">第4章 ✅</strong><br>
+        □ 幂级数法 vs 折线法<br>
+        □ 混频器频率关系 f_IF = |f_LO - f_RF|<br>
+        □ 超外差接收机原理
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;font-size:14px">
+        <strong style="color:var(--orange)">第5章 ✅</strong><br>
+        □ 丙类通角70°最优<br>
+        □ 临界/欠压/过压三状态表<br>
+        □ 4个参数影响工作状态的规律<br>
+        □ 动态特性与负载特性曲线
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;font-size:14px">
+        <strong style="color:var(--red)">第6章 ✅</strong><br>
+        □ 起振/平衡/稳定三条件<br>
+        □ 三端式法则（同性质&amp;异性质）<br>
+        □ 电感三端 vs 电容三端优缺点
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;font-size:14px">
+        <strong style="color:var(--pink)">第7章 ✅</strong><br>
+        □ AM功率关系（载波+两边频）<br>
+        □ 惰性失真避免条件<br>
+        □ 负峰切割失真避免条件<br>
+        □ 线性失真 & 频率失真
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="container">
+    <p>📚 高频电子线路 · 期考复习指南 · 2025年版</p>
+    <p style="margin-top:6px;font-size:12px">根据老师提供的期末复习提纲整理 · 如有疑问请以课本和老师讲解为准</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电动力学讲义 · 虞福春&郑春开版</title>
+<style>
+  :root {
+    --primary: #6c63ff;
+    --primary-light: #ede9ff;
+    --accent: #f0a500;
+    --accent-light: #fff8e1;
+    --green: #2ecc71;
+    --green-light: #eafaf1;
+    --red: #e74c3c;
+    --red-light: #fdf2f2;
+    --blue: #3498db;
+    --blue-light: #ebf5fb;
+    --text: #2d2d2d;
+    --text-muted: #6b6b6b;
+    --bg: #fafafa;
+    --card: #ffffff;
+    --border: #e8e8e8;
+    --shadow: 0 2px 16px rgba(108,99,255,0.08);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "MiSans", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.85;
+    font-size: 16px;
+  }
+  /* ===== HEADER ===== */
+  .book-header {
+    background: linear-gradient(135deg, #1a1035 0%, #3d2c8d 50%, #6c63ff 100%);
+    color: #fff;
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .book-header::before {
+    content: '⚡';
+    position: absolute;
+    font-size: 300px;
+    opacity: 0.04;
+    top: -60px; right: -40px;
+    pointer-events: none;
+  }
+  .book-header h1 {
+    font-size: 2.8em;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+  .book-header .subtitle {
+    font-size: 1.1em;
+    opacity: 0.82;
+    margin-bottom: 8px;
+    font-family: "MiSans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .book-header .author {
+    font-size: 0.95em;
+    opacity: 0.65;
+    font-family: "MiSans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  /* ===== TOC ===== */
+  .toc-wrapper {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 24px;
+  }
+  .toc-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 32px 36px;
+    border: 1px solid var(--border);
+  }
+  .toc-card h2 {
+    font-size: 1.3em;
+    color: var(--primary);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 32px;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    color: var(--text);
+    text-decoration: none;
+    font-family: "MiSans", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 0.95em;
+    transition: color 0.2s;
+  }
+  .toc-item:hover { color: var(--primary); }
+  .toc-num {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 8px;
+    padding: 1px 8px;
+    font-size: 0.82em;
+    font-weight: 700;
+    min-width: 28px;
+    text-align: center;
+  }
+  /* ===== MAIN ===== */
+  .main-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+  /* ===== CHAPTER ===== */
+  .chapter {
+    margin-bottom: 60px;
+  }
+  .chapter-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 28px;
+    padding: 28px 32px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--primary-light), #fff);
+    border-left: 5px solid var(--primary);
+  }
+  .chapter-num {
+    font-size: 2.8em;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1;
+    min-width: 60px;
+    opacity: 0.7;
+    font-family: "MiSans", "PingFang SC", sans-serif;
+  }
+  .chapter-title-block h2 {
+    font-size: 1.7em;
+    color: #1a1035;
+    margin-bottom: 6px;
+  }
+  .chapter-tagline {
+    font-family: "MiSans", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 0.92em;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+  /* ===== SECTION ===== */
+  .section {
+    margin-bottom: 36px;
+  }
+  .section h3 {
+    font-size: 1.18em;
+    color: #2d2d2d;
+    border-left: 4px solid var(--accent);
+    padding: 6px 14px;
+    margin-bottom: 14px;
+    background: var(--accent-light);
+    border-radius: 0 8px 8px 0;
+  }
+  .section p {
+    margin-bottom: 12px;
+    line-height: 1.95;
+  }
+  /* ===== CARDS ===== */
+  .card {
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 16px 0;
+    border: 1px solid;
+  }
+  .card-insight { background: var(--primary-light); border-color: #c5bfff; }
+  .card-warn { background: #fff3cd; border-color: #ffc107; }
+  .card-formula { background: var(--blue-light); border-color: #aed6f1; }
+  .card-story { background: var(--green-light); border-color: #a9dfbf; }
+  .card-key { background: var(--accent-light); border-color: #ffc107; }
+  .card-think { background: var(--red-light); border-color: #f1948a; }
+  .card-title {
+    font-weight: 700;
+    font-size: 0.88em;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    font-family: "MiSans", "PingFang SC", "Microsoft YaHei", sans-serif;
+    opacity: 0.75;
+  }
+  .card-insight .card-title { color: var(--primary); }
+  .card-warn .card-title { color: #856404; }
+  .card-formula .card-title { color: var(--blue); }
+  .card-story .card-title { color: #1e8449; }
+  .card-key .card-title { color: #a04000; }
+  .card-think .card-title { color: var(--red); }
+  /* ===== EQUATION ===== */
+  .eq {
+    background: #f8f6ff;
+    border: 1px solid #d8d0ff;
+    border-radius: 8px;
+    padding: 14px 20px;
+    margin: 14px 0;
+    font-family: 'Courier New', 'Consolas', monospace;
+    font-size: 1.05em;
+    text-align: center;
+    overflow-x: auto;
+    color: #3d2c8d;
+  }
+  /* ===== TABLE ===== */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-family: "MiSans", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 0.92em;
+  }
+  .compare-table th {
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 14px;
+    text-align: left;
+  }
+  .compare-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .compare-table tr:nth-child(even) td { background: var(--primary-light); }
+  /* ===== MIND MAP DESC ===== */
+  .roadmap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .roadmap-item {
+    background: var(--card);
+    border: 1.5px solid var(--primary);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-family: "MiSans", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 0.88em;
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .roadmap-arrow {
+    display: flex;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 1.2em;
+  }
+  /* ===== OVERVIEW BOX ===== */
+  .overview-box {
+    background: linear-gradient(135deg, #1a1035 0%, #3d2c8d 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 30px 32px;
+    margin-bottom: 40px;
+  }
+  .overview-box h3 { font-size: 1.25em; margin-bottom: 14px; opacity: 0.9; }
+  .overview-box p { opacity: 0.85; line-height: 1.9; }
+  /* ===== HIGHLIGHT ===== */
+  em { color: var(--primary); font-style: normal; font-weight: 600; }
+  strong { color: #1a1035; }
+  /* ===== DIVIDER ===== */
+  .chapter-divider {
+    border: none;
+    border-top: 2px dashed var(--border);
+    margin: 50px 0;
+  }
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-family: "MiSans", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 0.88em;
+    padding: 32px;
+    border-top: 1px solid var(--border);
+  }
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 680px) {
+    .toc-grid { grid-template-columns: 1fr; }
+    .chapter-header { flex-direction: column; gap: 10px; padding: 20px; }
+    .chapter-num { font-size: 2em; }
+    .book-header h1 { font-size: 1.9em; }
+    .book-header { padding: 40px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== BOOK HEADER ===== -->
+<header class="book-header">
+  <h1>⚡ 电动力学讲义</h1>
+  <p class="subtitle">基于虞福春 &amp; 郑春开编著《电动力学》（北京大学出版社）</p>
+  <p class="author">理解导向 · 重思想 · 不为应试 · 为真正掌握</p>
+</header>
+
+<!-- ===== TOC ===== -->
+<div class="toc-wrapper">
+  <div class="toc-card">
+    <h2>📖 目录导航</h2>
+    <div class="toc-grid">
+      <a href="#ch0" class="toc-item"><span class="toc-num">前言</span>这门课到底在干什么</a>
+      <a href="#ch1" class="toc-item"><span class="toc-num">第1章</span>静电学</a>
+      <a href="#ch2" class="toc-item"><span class="toc-num">第2章</span>稳恒电流磁场</a>
+      <a href="#ch3" class="toc-item"><span class="toc-num">第3章</span>麦克斯韦方程组</a>
+      <a href="#ch4" class="toc-item"><span class="toc-num">第4章</span>电磁波的传播</a>
+      <a href="#ch5" class="toc-item"><span class="toc-num">第5章</span>电磁波的辐射</a>
+      <a href="#ch6" class="toc-item"><span class="toc-num">第6章</span>狭义相对论</a>
+      <a href="#ch7" class="toc-item"><span class="toc-num">第7章</span>运动电荷的电磁场</a>
+      <a href="#ch8" class="toc-item"><span class="toc-num">第8章</span>电磁场与介质的相互作用</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main-wrapper">
+
+<!-- ===== PREFACE ===== -->
+<div id="ch0" class="chapter">
+  <div class="overview-box">
+    <h3>🌟 写在最前面：电动力学是什么？为什么要学它？</h3>
+    <p>
+      电动力学是物理学四大经典力学之一（另外三个是经典力学、热力学统计力学、量子力学），它研究的是<strong>电磁场</strong>的规律——电磁场如何产生、如何传播、如何和物质相互作用。<br><br>
+      如果大学物理是"认识电磁现象"，那电动力学就是"真正理解电磁现象的数学结构"。它的核心成就是麦克斯韦方程组，这四个方程把所有宏观电磁现象一网打尽，还预言了光就是电磁波——这是人类科学史上最伟大的综合之一。<br><br>
+      本讲义的目的不是让你刷题，而是让你真正<strong>看清楚这门课的脉络</strong>：它解决了什么问题，用了什么思想，各个概念之间是怎么联系的。学完之后，你应该能在脑海里把整个电动力学的大厦复原出来。
+    </p>
+  </div>
+
+  <div class="section">
+    <h3>🗺️ 整本书的逻辑线索</h3>
+    <p>
+      这本书的结构非常清晰，它沿着<em>从静到动、从简单到复杂</em>的逻辑展开：
+    </p>
+    <ol style="margin-left:24px; line-height:2.2; font-family:'MiSans','PingFang SC','Microsoft YaHei',sans-serif; font-size:0.95em;">
+      <li><strong>第1–2章（静电学 + 静磁场）</strong>：先研究不随时间变化的情况。静止的电荷产生静电场，稳恒的电流产生磁场。这是基础，也是"建立直觉"的阶段。</li>
+      <li><strong>第3章（麦克斯韦方程组）</strong>：把静电和静磁打通，加入法拉第感应和麦克斯韦位移电流，得到一套完整的方程组。这是全书的核心高峰。</li>
+      <li><strong>第4章（电磁波传播）</strong>：利用方程组研究电磁波怎么在介质中、导体中、波导里传播。工程应用的出发点。</li>
+      <li><strong>第5章（电磁辐射）</strong>：加速的电荷会产生电磁波，这章研究辐射的机制和各种天线、振子模型。</li>
+      <li><strong>第6章（狭义相对论）</strong>：电磁理论和牛顿力学不相容，必须用相对论重建时空观。麦克斯韦方程组在洛伦兹变换下天然协变。</li>
+      <li><strong>第7章（运动电荷的场）</strong>：把相对论用到运动的单个电荷上，推导出李纳-维谢尔势，解释同步辐射、切连科夫辐射等现象。</li>
+      <li><strong>第8章（电磁场与介质）</strong>：深入介质的微观机制，讨论色散、导体吸收、超导等。</li>
+    </ol>
+    <div class="card card-insight">
+      <div class="card-title">💡 核心思想</div>
+      全书围绕一个灵魂问题：<strong>电磁场是客观存在的物理实体</strong>，它有能量、有动量、能以光速传播，甚至引出了相对论。电场和磁场不是孤立的——它们是同一个电磁场在不同参考系下的不同"面貌"。
+    </div>
+  </div>
+</div>
+
+<hr class="chapter-divider">
+
+<!-- ===== CHAPTER 1 ===== -->
+<div id="ch1" class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">01</div>
+    <div class="chapter-title-block">
+      <h2>静电学</h2>
+      <p class="chapter-tagline">从库仑定律出发，用数学方法彻底解决静止电荷的电场问题</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>1.1 这章在干什么？</h3>
+    <p>
+      静电学的根本问题是：<em>给定一些静止的电荷分布，求空间各点的电场</em>。听起来很简单，但实际上：在有介质、有导体、有各种边界条件的情况下，这个问题可以非常复杂。第1章用了12节来彻底解决这个问题，从基本定律到各种求解方法，是整本书数学技术最密集的一章。
+    </p>
+  </div>
+
+  <div class="section">
+    <h3>1.1–1.2 基础定律：从库仑到高斯</h3>
+    <p>
+      一切从<strong>库仑定律</strong>出发：两个点电荷之间的力正比于电荷量的乘积，反比于距离的平方。电力满足叠加原理——多个电荷的合力就是每个电荷单独作用力的矢量和。
+    </p>
+    <p>
+      为了不每次都从"力"出发，我们引入<em>电场强度 E</em>：在某点放一个试探电荷，它受到的力除以它的电荷量，就是该点的电场。电场是空间的属性，和试探电荷无关。
+    </p>
+    <div class="card card-formula">
+      <div class="card-title">📐 核心方程</div>
+      <p><strong>高斯定理（积分形式）：</strong>穿过任意封闭曲面的电场线总通量，等于该面内包围的总电荷量除以 ε₀。</p>
+      <div class="eq">∮ E·dS = Q_内 / ε₀</div>
+      <p style="margin-top:8px"><strong>微分形式：</strong></p>
+      <div class="eq">∇·E = ρ / ε₀</div>
+      <p style="margin-top:8px"><strong>静电场无旋（保守场）：</strong>电场线不构成闭合回路，意味着静电力做功与路径无关。</p>
+      <div class="eq">∇×E = 0</div>
+    </div>
+    <p>
+      这两个方程（散度方程 + 旋度方程）合在一起，<strong>完全描述了真空中的静电场</strong>。它们是麦克斯韦方程组的静态极限。
+    </p>
+    <div class="card card-insight">
+      <div class="card-title">💡 为什么要同时给散度和旋度？</div>
+      数学上，一个矢量场被其散度和旋度唯一确定（Helmholtz定理）。只给散度（高斯定理），只能说明场有多少"源"，还需要无旋性才能完全固定场的形态。这就是为什么要两个方程一起给。
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>1.3 介质中的静电场：电极化</h3>
+    <p>
+      真实世界里到处是介质（绝缘材料），介质在电场中会被<em>极化</em>——原子或分子里的正负电荷中心分离，形成微小的电偶极子。大量极化的偶极子会在宏观上形成"极化电荷"，影响电场分布。
+    </p>
+    <p>
+      为了处理这个问题，引入<em>极化强度 P</em>（单位体积内的电偶极矩）和<em>电感应强度 D</em>（D = ε₀E + P）。D 的散度只和"自由电荷"有关，更方便用来写方程：
+    </p>
+    <div class="eq">∇·D = ρ_自由</div>
+    <p>
+      对于线性介质：D = εE = ε_r ε₀ E，其中 ε_r 是相对介电常数，反映介质被极化的能力。
+    </p>
+    <div class="card card-key">
+      <div class="card-title">🔑 关键思想：场量的分层</div>
+      电动力学里有两类场量：<strong>E 和 B</strong>（基本场，直接作用于电荷的力），以及 <strong>D 和 H</strong>（辅助场，定义来方便描述介质）。搞清楚这个分层，介质章节就不再混乱。
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>1.4 静电势与泊松方程</h3>
+    <p>
+      由于静电场无旋，可以引入<em>标量势 φ（电势）</em>，使 E = -∇φ。这样就把矢量问题化为标量问题，大大简化计算。
+    </p>
+    <p>
+      把 E = -∇φ 代入高斯定理，得到<em>泊松方程</em>：
+    </p>
+    <div class="eq">∇²φ = -ρ / ε₀　（有源区域）</div>
+    <div class="eq">∇²φ = 0　（无源区域，即拉普拉斯方程）</div>
+    <p>
+      <strong>这是全书第一个偏微分方程。</strong>大量的静电问题最终都化为求解这个方程。
+    </p>
+  </div>
+
+  <div class="section">
+    <h3>1.5–1.8 如何求解：四种方法</h3>
+    <p>有了泊松/拉普拉斯方程，下面是求解它的四个主要工具：</p>
+    <table class="compare-table">
+      <tr>
+        <th>方法</th>
+        <th>适用情形</th>
+        <th>核心思路</th>
+      </tr>
+      <tr>
+        <td><strong>唯一性定理</strong></td>
+        <td>证明解的存在唯一性</td>
+        <td>给定边界条件，泊松/拉普拉斯方程的解唯一。保证"猜对了就是对的"。</td>
+      </tr>
+      <tr>
+        <td><strong>分离变量法</strong></td>
+        <td>边界形状规则（球、柱、平板）</td>
+        <td>假设解可以写成各坐标函数的乘积，化偏微分方程为常微分方程组，解出勒让德多项式、贝塞尔函数等特殊函数。</td>
+      </tr>
+      <tr>
+        <td><strong>格林等效层 &amp; 镜像法</strong></td>
+        <td>导体附近的点电荷问题</td>
+        <td>用若干"虚拟电荷"（镜像电荷）代替导体的感应电荷，使边界条件满足，优雅避开复杂积分。</td>
+      </tr>
+      <tr>
+        <td><strong>格林函数法</strong></td>
+        <td>一般情形，理论上最完备</td>
+        <td>构造点源的响应函数 G，任意电荷分布的势都可以通过积分 G 得到。最通用但也最难。</td>
+      </tr>
+    </table>
+    <div class="card card-story">
+      <div class="card-title">📖 镜像法举例</div>
+      一个点电荷 +q 放在无限大接地导体平面附近，导体上会出现感应电荷，使得平面上的电势为零。镜像法的妙招：在导体另一侧关于平面对称的位置放一个 -q，这个"虚像"能自动满足边界条件。导体上方的电场完全等同于两个点电荷 +q 和 -q 的叠加场。导体里面的场为零（导体内部是 -q 把右侧场抵消了）。这就是镜像法——用合法的"骗术"避免复杂积分。
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>1.9–1.12 高级专题：椭球、静电能、多极矩</h3>
+    <p>
+      <strong>导体椭球（1.9）：</strong>作为分离变量法的一个经典应用，推导出椭球在外场中的极化，并提出了"椭球场强计"的原理。这是一个精巧的分析力学应用。
+    </p>
+    <p>
+      <strong>静电能（1.10）：</strong>把一组电荷从无穷远聚集到现在的位置需要做功，这个功储存在电场中——这是"场有能量"这一思想的第一次具体化。<em>单位体积的电场能量密度 = ε₀E²/2</em>。
+    </p>
+    <p>
+      <strong>电多极矩（1.11）：</strong>当你离电荷系统足够远时，不需要知道细节，只需要知道它的"多极展开"：总电荷量（单极矩）、电偶极矩、电四极矩……越高阶的贡献随距离衰减越快。这是物理学中"远场近似"思想的典型体现。
+    </p>
+    <p>
+      <strong>库仑定律的验证（1.12）：</strong>以"同心球实验"为例，讨论如何精确检验库仑定律的平方反比性质。这节有很强的物理哲学意味——好的定律需要好的实验支撑。
+    </p>
+    <div class="card card-think">
+      <div class="card-title">🤔 思考：为什么是平方反比？</div>
+      库仑力的平方反比性质和光子的零静止质量直接相关（见第6.9节）。如果光子有质量，库仑定律就会偏离严格的 1/r²。同心球实验给出了光子质量的极低上限。这是物理学中理论和实验深刻相互印证的案例。
+    </div>
+  </div>
+</div>
+
+<hr class="chapter-divider">
+
+<!-- ===== CHAPTER 2 ===== -->
+<div id="ch2" class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">02</div>
+    <div class="chapter-title-block">
+      <h2>稳恒电流磁场</h2>
+      <p class="chapter-tagline">与第1章完全对称——稳恒电流产生磁场，方法如出一辙</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>2.1 这章的地位：与静电学完全对称</h3>
+    <p>
+      读完第1章再看第2章，会有一种奇妙的既视感——两章的结构几乎完全对应：
+    </p>
+    <table class="compare-table">
+      <tr><th>静电学</th><th>静磁学</th></tr>
+      <tr><td>电荷 q</td><td>电流 I</td></tr>
+      <tr><td>库仑定律</td><td>安培定律（毕奥-萨伐尔定律）</td></tr>
+      <tr><td>电场 E</td><td>磁场 B</td></tr>
+      <tr><td>高斯定理：∇·E = ρ/ε₀</td><td>磁场无散：∇·B = 0</td></tr>
+      <tr><td>无旋：∇×E = 0</td><td>安培定律：∇×B = μ₀J</td></tr>
+      <tr><td>标势 φ</td><td>矢势 A（∇×A = B）</td></tr>
+      <tr><td>泊松方程 ∇²φ = -ρ/ε₀</td><td>矢势方程 ∇²A = -μ₀J</td></tr>
+      <tr><td>电介质 D = εE</td><td>磁介质 B = μH</td></tr>
+      <tr><td>静电能 ε₀E²/2</td><td>磁场能 B²/(2μ₀)</td></tr>
+      <tr><td>电多极矩</td><td>磁多极矩</td></tr>
+    </table>
+    <div class="card card-insight">
+      <div class="card-title">💡 最重要的不同：∇·B = 0</div>
+      磁场的散度恒为零，意味着<strong>磁单极子不存在</strong>——没有孤立的"磁荷"，磁力线是闭合的。这和电场（可以有孤立的电荷，电力线从正电荷出发、到负电荷结束）完全不同，是电磁学最基本的不对称之一。（当然，是否存在磁单极子至今是物理学开放问题。）
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>2.2–2.3 磁场基本定律与磁介质</h3>
+    <p>
+      <strong>毕奥-萨伐尔定律</strong>给出电流元产生磁场的公式，是磁场版的"库仑定律"。安培环路定理给出磁场旋度与电流密度的关系。
+    </p>
+    <p>
+      磁介质（铁磁体、顺磁体、抗磁体）在外磁场中会被磁化，引入<em>磁化强度 M</em> 和磁场强度 H（H = B/μ₀ - M）来方便描述。对于线性介质，B = μH。
+    </p>
+    <p>
+      边值关系给出：穿过界面时，B 的法向分量连续（来自 ∇·B = 0），H 的切向分量连续（来自边界安培定律）。
+    </p>
+  </div>
+
+  <div class="section">
+    <h3>2.4–2.5 矢势与标势</h3>
+    <p>
+      由于 ∇·B = 0，B 一定可以写成某个矢场的旋度：<em>B = ∇×A</em>，A 叫做<em>矢势</em>。矢势满足的方程形式上和静电势的泊松方程完全类似（加上规范条件后）。
+    </p>
+    <p>
+      在无电流区域（∇×B = 0），B 可以写成标势的梯度，这使得静磁屏蔽（铁磁材料挡磁场）问题变得可以用类似静电的方法来解。
+    </p>
+    <div class="card card-key">
+      <div class="card-title">🔑 矢势的深远意义</div>
+      矢势 A 在经典力学里看起来只是个辅助工具，但在量子力学里，A 才是真正的"基本变量"（而不是 B）。著名的阿哈罗诺夫-博姆效应（第5.1节）证明了这一点：即使没有磁场（B=0），只要 A≠0，粒子的量子相位就会受到影响。这是后话，但值得提前知道。
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>2.6–2.8 永磁体、磁场能量、磁多极矩</h3>
+    <p>
+      <strong>永磁体（2.6）：</strong>永磁体内部磁化强度 M 固定，其外部磁场由"磁化磁荷"（∇·M 不为零的地方）贡献，非常类似静电学中"极化电荷"的处理方式。
+    </p>
+    <p>
+      <strong>磁场能量（2.7）：</strong>和静电能类似，磁场也储存能量，磁场能量密度为 B²/(2μ₀)。但这里有个容易搞混的地方：在移动电流回路时，一部分能量来自外源（维持电流的电源），一部分来自磁场本身，要小心区分。
+    </p>
+    <p>
+      <strong>磁多极矩（2.8）：</strong>和电多极矩类似，远场展开给出磁偶极矩（最低阶，单极矩为零因为没有磁单极子）、磁四极矩等。磁偶极矩是环形电流（或电子自旋）的基本物理量。
+    </p>
+  </div>
+</div>
+
+<hr class="chapter-divider">
+
+<!-- ===== CHAPTER 3 ===== -->
+<div id="ch3" class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">03</div>
+    <div class="chapter-title-block">
+      <h2>电磁现象的普遍规律与麦克斯韦方程组</h2>
+      <p class="chapter-tagline">全书灵魂所在：四个方程统一了所有宏观电磁现象</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>3.1–3.2 从静到动：法拉第感应 + 位移电流</h3>
+    <p>
+      前两章只处理静态情形。一旦电场和磁场随时间变化，情况就完全不同了：
+    </p>
+    <p>
+      <strong>法拉第电磁感应定律：</strong>变化的磁场会产生电场。这打破了"静电场无旋"的结论——在时变情况下，∇×E = -∂B/∂t（不再为零）。
+    </p>
+    <p>
+      <strong>麦克斯韦位移电流：</strong>前两章的安培定律 ∇×B = μ₀J 在时变情形下不自洽（违反电荷守恒）。麦克斯韦引入"位移电流"修正项 μ₀ε₀ ∂E/∂t，得到完整的安培-麦克斯韦定律。
+    </p>
+    <div class="card card-formula">
+      <div class="card-title">📐 麦克斯韦方程组（完整形式，真空中）</div>
+      <div class="eq">∇·E = ρ/ε₀　（高斯定律：电场散度由电荷决定）</div>
+      <div class="eq">∇·B = 0　（磁场无散：无磁单极子）</div>
+      <div class="eq">∇×E = -∂B/∂t　（法拉第感应：变化的磁场产生电场）</div>
+      <div class="eq">∇×B = μ₀J + μ₀ε₀ ∂E/∂t　（安培-麦克斯韦：电流和变化的电场产生磁场）</div>
+    </div>
+    <div class="card card-insight">
+      <div class="card-title">💡 位移电流是理论预言，不是实验事实</div>
+      麦克斯韦加入位移电流纯粹是出于数学上的一致性要求（电荷守恒），当时没有任何实验证据。正是这个修正项使方程组预言了电磁波的存在。二十年后赫兹在实验室产生并检测到电磁波，验证了麦克斯韦的天才预言。这是理论物理的最伟大案例之一。
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>3.3–3.4 能量守恒与动量守恒</h3>
+    <p>
+      麦克斯韦方程组不仅是电磁学定律，它还能推导出能量守恒和动量守恒——这证明了电磁场本身就是一个<em>有能量、有动量的物理实体</em>。
+    </p>
+    <p>
+      <strong>坡印廷定理（能量守恒）：</strong>电磁场能量密度为 u = (ε₀E² + B²/μ₀)/2，能量流密度（坡印廷矢量）为 S = E×B/μ₀。∂u/∂t + ∇·S = -J·E（能量减少等于辐射出去的加上被电流消耗的）。
+    </p>
+    <p>
+      <strong>动量守恒：</strong>电磁场有动量密度 g = S/c²。麦克斯韦引入"电磁场应力张量"来完整描述动量守恒。光压（辐射压力）就是电磁场动量的宏观体现。
+    </p>
+  </div>
+
+  <div class="section">
+    <h3>3.5 最震撼的推论：光是电磁波</h3>
+    <p>
+      在无源的真空中（ρ=0, J=0），麦克斯韦方程组化为E和B满足的波动方程：
+    </p>
+    <div class="eq">∇²E = μ₀ε₀ ∂²E/∂t²　（E满足波动方程）</div>
+    <p>
+      波速为：
+    </p>
+    <div class="eq">c = 1/√(μ₀ε₀) ≈ 3×10⁸ m/s</div>
+    <p>
+      这个速度<em>正好等于光速</em>！麦克斯韦由此断言：<strong>光就是电磁波</strong>。这把光学和电磁学统一在同一个理论框架内，是物理学史上最重要的统一之一。
+    </p>
+  </div>
+</div>
+
+<hr class="chapter-divider">
+
+<!-- ===== CHAPTER 4 ===== -->
+<div id="ch4" class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">04</div>
+    <div class="chapter-title-block">
+      <h2>电磁波的传播</h2>
+      <p class="chapter-tagline">电磁波在各种媒质和结构中如何传播——从平面波到光纤</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>4.1 非导电介质中的平面电磁波</h3>
+    <p>
+      最基本的电磁波是<em>平面电磁波</em>：E 和 B 都在与传播方向垂直的平面内振动（横波），且 E 和 B 互相垂直，<em>E×B 指向传播方向</em>。这是电磁波的"横波性"，是麦克斯韦方程的直接推论。
+    </p>
+    <p>在介质中，波速变为 v = c/n，其中 n = √(ε_r μ_r) 是折射率。E 和 B 的振幅比为 E/B = c/n。</p>
+  </div>
+
+  <div class="section">
+    <h3>4.2 分界面上的反射与折射——菲涅耳公式</h3>
+    <p>
+      当电磁波从一种介质射向另一种介质的分界面时，会发生<strong>反射和折射</strong>。斯涅尔定律（n₁sinθ₁ = n₂sinθ₂）是几何光学的基础，但电动力学能精确给出：
+    </p>
+    <ul style="margin-left:24px; line-height:2; font-family:'MiSans','PingFang SC','Microsoft YaHei',sans-serif; font-size:0.95em;">
+      <li><strong>菲涅耳公式</strong>：反射波和折射波的振幅比（区分 s 偏振和 p 偏振）</li>
+      <li><strong>反射系数和透射系数</strong>：能量意义上的比例</li>
+      <li><strong>全反射</strong>：当 n₁ > n₂ 且入射角超过临界角时，没有能量透过界面（光纤的工作原理）</li>
+    </ul>
+    <div class="card card-story">
+      <div class="card-title">📖 布儒斯特角的物理意义</div>
+      当 p 偏振（电场在入射面内）的光以特定角度（布儒斯特角）入射时，反射系数为零——没有反射！这解释了为什么偏振太阳镜能消除水面反射眩光（因为水面反射光主要是 s 偏振，而 p 偏振反射极弱）。菲涅耳公式把这个现象算得一清二楚。
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>4.3 导电介质中的传播——吸收与趋肤效应</h3>
+    <p>
+      在导体中，自由电子的运动会把电磁波能量转化为热——即<em>吸收</em>。数学上，导体的折射率变为复数，导致波在传播过程中振幅指数衰减。
+    </p>
+    <p>
+      <strong>趋肤效应（skin effect）：</strong>电磁波只能深入导体表面很薄的一层（趋肤深度 δ = √(2/ωμσ)，ω 为频率，σ 为电导率）。频率越高，趋肤深度越小。高频交流电几乎只在导线表面流动，这在高频工程中非常重要。
+    </p>
+  </div>
+
+  <div class="section">
+    <h3>4.4 惠更斯-菲涅耳原理与衍射</h3>
+    <p>
+      <strong>惠更斯原理：</strong>波前上的每一点都可以看作次级波源，向前发射球面波，下一时刻的波前是这些次级波的包络面。
+    </p>
+    <p>
+      <strong>基尔霍夫衍射公式</strong>是这一原理的数学形式化，把它应用到小孔，就得到<em>衍射</em>现象的精确计算。这一节的重要性在于：它建立了电磁场理论和波动光学的联系，证明几何光学是电磁波短波极限下的近似。
+    </p>
+  </div>
+
+  <div class="section">
+    <h3>4.5–4.9 波导、传输线与谐振腔</h3>
+    <p>这一段是电动力学中工程味最浓的部分，处理电磁波在受限结构中的传播：</p>
+    <table class="compare-table">
+      <tr><th>结构</th><th>特点</th><th>物理本质</th></tr>
+      <tr>
+        <td><strong>矩形波导</strong></td>
+        <td>金属管内传播，存在截止频率</td>
+        <td>TE/TM 模式的本征值问题，低于截止频率的波无法传播</td>
+      </tr>
+      <tr>
+        <td><strong>圆柱波导</strong></td>
+        <td>圆截面金属管</td>
+        <td>解为贝塞尔函数，特征方程涉及贝塞尔函数的零点</td>
+      </tr>
+      <tr>
+        <td><strong>同轴传输线</strong></td>
+        <td>内外导体同轴</td>
+        <td>支持 TEM 模式（没有截止频率），最常用于传输微波信号</td>
+      </tr>
+      <tr>
+        <td><strong>光纤（介质波导）</strong></td>
+        <td>全反射限制光在芯层</td>
+        <td>导模的特征方程，色散关系，单模/多模光纤</td>
+      </tr>
+      <tr>
+        <td><strong>谐振腔</strong></td>
+        <td>封闭金属腔，特定频率共振</td>
+        <td>三维本征值问题，品质因子 Q 表征储能/损耗比</td>
+      </tr>
+    </table>
+    <div class="card card-insight">
+      <div class="card-title">💡 波导的截止频率——为什么会有？</div>
+      在波导内，横向方向上波必须满足边界条件（导体壁处切向 E 为零），这要求横向波矢是量子化的。纵向传播只有在频率足够高、使得纵向波矢为实数时才能发生——低于这个频率（截止频率），波只能指数衰减，无法真正传播。这和量子力学中粒子进入势垒的情形数学上完全类似。
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>4.11 等离子体中的电磁波</h3>
+    <p>
+      等离子体（电离气体，如电离层、聚变等离子体）中有自由电子，其行为很特殊：
+    </p>
+    <ul style="margin-left:24px; line-height:2; font-family:'MiSans','PingFang SC','Microsoft YaHei',sans-serif; font-size:0.95em;">
+      <li><strong>电荷屏蔽（德拜屏蔽）：</strong>等离子体内部自由电子会移动来屏蔽任何多余的电场，使得内部近似电中性，特征长度是德拜长度。</li>
+      <li><strong>等离子体振荡：</strong>把电子整体位移后，它会在库仑恢复力下振荡，频率为等离子体频率 ωₚ。</li>
+      <li><strong>电磁波传播：</strong>频率低于 ωₚ 的电磁波无法在等离子体中传播（反射），这就是为什么 AM 广播（频率低）可以通过电离层反射远距离传播，而 FM（频率高，超过 ωₚ）则穿透电离层——后者用于卫星通信。</li>
+    </ul>
+  </div>
+</div>
+
+<hr class="chapter-divider">
+
+<!-- ===== CHAPTER 5 ===== -->
+<div id="ch5" class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">05</div>
+    <div class="chapter-title-block">
+      <h2>电磁波的辐射</h2>
+      <p class="chapter-tagline">加速运动的电荷会辐射电磁波——天线、无线通信的物理基础</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>5.1–5.2 势的规范与推迟势</h3>
+    <p>
+      在时变情形下，引入矢势 A 和标势 φ，麦克斯韦方程组化为 A 和 φ 的波动方程。但 A 和 φ 有"规范自由度"——同一个物理场可以对应无穷多组 (A, φ)（它们通过规范变换相互联系）。
+    </p>
+    <p>
+      选取<em>洛伦兹规范</em>（∇·A + μ₀ε₀ ∂φ/∂t = 0）后，A 和 φ 满足对称的达朗贝尔方程，解为<em>推迟势</em>：
+    </p>
+    <div class="eq">φ(r,t) = ∫ ρ(r', t - |r-r'|/c) / (4πε₀|r-r'|) dV'</div>
+    <p>
+      "推迟"的含义是：现在看到的场，是"过去"时刻（t - r/c）发出的信号产生的——信号以光速传播，需要时间。这体现了因果律，也蕴含了<strong>相对论的精神</strong>。
+    </p>
+    <div class="card card-key">
+      <div class="card-title">🔑 阿哈罗诺夫-博姆效应（5.1.3）</div>
+      这是第5章里最深刻的一个知识点。把带电粒子（电子）的路径分成两束，绕过一个磁通量不为零但路径上 B=0 的区域，最后在探测屏上相遇，会发现干涉条纹随磁通量变化——即使两条路径上磁场为零！这证明矢势 A（而不是磁场 B）才是量子力学的基本变量。这打破了"只有场本身才有物理意义"的经典观念。
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>5.3–5.4 电偶极辐射与多极辐射</h3>
+    <p>
+      最基本的辐射源是<em>电偶极振子</em>：一个以角频率 ω 振荡的电偶极矩 p(t) = p₀ cos(ωt)。远场（辐射场）的特点：
+    </p>
+    <ul style="margin-left:24px; line-height:2; font-family:'MiSans','PingFang SC','Microsoft YaHei',sans-serif; font-size:0.95em;">
+        <li>辐射功率正比于 ω⁴（频率越高，辐射越强），正比于 p₀²（偶极矩越大，辐射越强）</li>
+        <li>辐射有方向性：沿偶极子轴方向无辐射，垂直方向辐射最强（sin²θ 分布）</li>
+        <li><strong>瑞利散射：</strong>大气分子对光的散射是电偶极散射，散射截面 ∝ ω⁴，因此短波（蓝光）散射强——天空是蓝色的！</li>
+    </ul>
+    <p>
+      当偶极矩为零或贡献很小时，需要考虑高阶辐射：<strong>磁偶极辐射</strong>（来自振荡磁偶极矩，如环形电流）和<strong>电四极辐射</strong>。它们比电偶极辐射弱（系数约为 (d/λ)²，d 为源的尺度，λ 为波长）。
+    </p>
+    <div class="card card-story">
+      <div class="card-title">📖 为什么天空是蓝色的？</div>
+      太阳光照射到大气中，大气分子（N₂、O₂）被光场驱动，成为振荡的电偶极子，向四面八方散射光。散射截面 ∝ ω⁴ ∝ 1/λ⁴——波长越短的光（蓝色、紫色）散射越强，波长越长的光（红色）散射越弱。我们从任意方向抬头看天空，看到的是散射光，因而天空呈蓝色。日落时太阳光穿过大气层的路径最长，蓝色散射殆尽，剩下的主要是红光，太阳因而呈现红橙色。这一切都被电偶极辐射公式精确描述。
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>5.5–5.6 天线与天线阵</h3>
+    <p>
+      把电偶极辐射的理论应用到实际天线上：<strong>半波天线</strong>（长度等于半波长的直线天线）是最常见的天线形式，其辐射方向图略比点偶极子更集中。
+    </p>
+    <p>
+      <strong>天线阵</strong>：多个天线组合，通过调整各天线的相位和间距，可以使辐射方向图高度集中（形成波束）——这是雷达、相控阵天线的物理基础。
+    </p>
+  </div>
+</div>
+
+<hr class="chapter-divider">
+
+<!-- ===== CHAPTER 6 ===== -->
+<div id="ch6" class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">06</div>
+    <div class="chapter-title-block">
+      <h2>狭义相对论</h2>
+      <p class="chapter-tagline">电磁学逼出了相对论——时间和空间不再是分离的绝对存在</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>6.1 矛盾的根源：电磁学与牛顿力学不相容</h3>
+    <p>
+      牛顿力学的<em>伽利略相对性原理</em>说：惯性系中的力学规律相同，速度叠加是线性的（v' = v - u）。
+    </p>
+    <p>
+      但麦克斯韦方程组预言光速为 c，且不依赖于参考系——这直接违反了速度叠加法则。19世纪末，物理学家为此设计了大量实验：
+    </p>
+    <ul style="margin-left:24px; line-height:2; font-family:'MiSans','PingFang SC','Microsoft YaHei',sans-serif; font-size:0.95em;">
+        <li><strong>迈克尔逊-莫雷实验（1887）：</strong>寻找"以太风"（绝对参考系的存在），结果是零漂移——以太不存在，光速在各方向相同。</li>
+        <li>其他实验（阿拉果、菲佐等）也一致否定以太的存在。</li>
+    </ul>
+    <p>爱因斯坦的切入点独特：他不是修补旧理论，而是<strong>接受矛盾背后的物理</strong>，用两条基本假设重建整个理论。</p>
+  </div>
+
+  <div class="section">
+    <h3>6.2–6.3 相对论的时空观与洛伦兹变换</h3>
+    <p><strong>爱因斯坦两条基本原理：</strong></p>
+    <ol style="margin-left:24px; line-height:2; font-family:'MiSans','PingFang SC','Microsoft YaHei',sans-serif; font-size:0.95em;">
+      <li><strong>相对性原理：</strong>物理定律（包括电磁学）在所有惯性参考系中形式相同——没有优越的惯性系。</li>
+      <li><strong>光速不变原理：</strong>真空中光速 c 与光源运动和观测者运动无关，是一个普适常数。</li>
+    </ol>
+    <p>由这两条导出<em>洛伦兹变换</em>，彻底改变了时间和空间的概念：</p>
+    <div class="eq">t' = γ(t - vx/c²)，　x' = γ(x - vt)，　y' = y，　z' = z</div>
+    <p>其中 γ = 1/√(1-v²/c²) ≥ 1。从此导出：</p>
+    <table class="compare-table">
+      <tr><th>效应</th><th>公式</th><th>直觉理解</th></tr>
+      <tr><td><strong>时间膨胀</strong></td><td>Δt' = γΔt</td><td>运动的钟走得慢；μ子寿命随速度延长</td></tr>
+      <tr><td><strong>长度收缩</strong></td><td>L' = L/γ</td><td>运动方向上长度缩短</td></tr>
+      <tr><td><strong>速度变换</strong></td><td>u' = (u-v)/(1-uv/c²)</td><td>速度不能超过 c，叠加后仍不超过 c</td></tr>
+      <tr><td><strong>同时性相对性</strong></td><td>Δt' = -γvΔx/c²</td><td>不同地点的事件，在不同参考系下是否同时是相对的</td></tr>
+    </table>
+    <div class="card card-think">
+      <div class="card-title">🤔 最难接受的是"同时性是相对的"</div>
+      在经典物理里，两件事同时发生是绝对的；但在相对论里，对不同参考系的观察者，这两件事可能不同时。这不是认知错误或测量误差，而是时空结构本身的性质。一旦接受了光速不变原理，这个结论就是数学必然——要么接受，要么放弃光速不变。爱因斯坦选择了接受，从而推翻了牛顿绝对时空观。
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>6.4 四维时空——相对论的优美语言</h3>
+    <p>
+      闵可夫斯基把时间和空间合并为<em>四维时空</em>，把时间乘以 ic（或用 ct），使得洛伦兹变换看起来就像四维空间中的"旋转"。
+    </p>
+    <p>
+      四维时空中的"距离"（时空间隔）是<em>洛伦兹不变量</em>：
+    </p>
+    <div class="eq">s² = (ct)² - x² - y² - z² = 不变量</div>
+    <p>在四维框架下，物理量可以分为：四维标量（不变量）、四维矢量、四维张量，各自在洛伦兹变换下有固定的变换规律。</p>
+  </div>
+
+  <div class="section">
+    <h3>6.5–6.6 麦克斯韦方程组的协变性</h3>
+    <p>
+      这是第6章最美的结果：把电场 E 和磁场 B 合并成一个<em>电磁场张量 F_μν</em>（四维反对称张量），麦克斯韦方程组可以写成极其紧凑的协变形式：
+    </p>
+    <div class="eq">∂_ν F^μν = μ₀ J^μ　（安培-高斯方程）</div>
+    <div class="eq">∂_[μ F_νλ] = 0　（法拉第-磁高斯方程）</div>
+    <p>
+      电场和磁场的分界只是参考系的选择！在一个参考系里看起来是纯电场的，换个参考系就变成有电场又有磁场的——<strong>E 和 B 是电磁场张量在不同方向上的分量</strong>，本质是同一个东西。
+    </p>
+    <div class="card card-insight">
+      <div class="card-title">💡 洛伦兹力也是相对论效应</div>
+      一根通有电流的导线，从实验室参考系看，有磁场，对旁边运动的电荷有洛伦兹力。换到与运动电荷静止的参考系来看，导线内电荷密度由于相对论长度收缩而改变，使导线不再电中性，出现净电荷，从而对静止的"旁边电荷"有库仑电场力。两个参考系里的力是同一个物理力，只是分解到电力和磁力的比例不同。磁力本质上是相对论修正。
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>6.7–6.9 相对论力学、拉格朗日方法与光子质量</h3>
+    <p>
+      <strong>相对论力学（6.7）：</strong>引入四维动量 (E/c, p)，能量-动量关系为：
+    </p>
+    <div class="eq">E² = (pc)² + (m₀c²)²</div>
+    <p>
+      静止时 E = m₀c²（质能等价）；零静止质量粒子（如光子）E = pc。这个关系统一了能量和动量，也是粒子物理高能碰撞分析的基础。
+    </p>
+    <p>
+      <strong>带电粒子的拉格朗日 &amp; 哈密顿方法（6.8）：</strong>用变分原理处理带电粒子在电磁场中的运动，给出的方程等价于运动方程，但形式上更优美，是量子力学和场论的出发点。
+    </p>
+    <p>
+      <strong>光子的静止质量（6.9）：</strong>如果光子有非零静止质量，麦克斯韦方程组需要修正（普罗卡方程），库仑定律会偏离严格的 1/r²。实验已将光子质量的上限压到极其微小的数值，当前认为光子质量为零。
+    </p>
+  </div>
+</div>
+
+<hr class="chapter-divider">
+
+<!-- ===== CHAPTER 7 ===== -->
+<div id="ch7" class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">07</div>
+    <div class="chapter-title-block">
+      <h2>运动电荷的电磁场与电磁辐射</h2>
+      <p class="chapter-tagline">单个高速运动电荷的场、辐射与加速器物理</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>7.1–7.2 李纳-维谢尔势与运动电荷的场</h3>
+    <p>
+      把推迟势应用到单个运动的点电荷，得到<em>李纳-维谢尔势</em>——电荷在"推迟时刻"（信号发出的时刻）的位置和速度决定了现在看到的场：
+    </p>
+    <div class="card card-formula">
+      <div class="card-title">📐 运动电荷的场（定性）</div>
+      <ul style="line-height:2;">
+        <li><strong>速度场：</strong>像"拖在身后"的场，随距离 r 衰减为 1/r²，不辐射能量（只是静电/磁场的相对论修正）。</li>
+        <li><strong>加速度场（辐射场）：</strong>只在电荷有<em>加速度</em>时才出现，随 r 衰减为 1/r，携带能量向外传播——这就是辐射。</li>
+      </ul>
+    </div>
+    <p>
+      <strong>核心结论：只有加速运动的电荷才辐射电磁波。匀速运动的电荷不辐射。</strong>
+    </p>
+  </div>
+
+  <div class="section">
+    <h3>7.3–7.5 各种辐射现象</h3>
+    <table class="compare-table">
+      <tr><th>辐射类型</th><th>产生机制</th><th>物理/应用意义</th></tr>
+      <tr>
+        <td><strong>轫致辐射</strong>（7.4）</td>
+        <td>带电粒子经过原子核附近被库仑场减速，产生辐射</td>
+        <td>X 射线管的基本原理；粒子束穿过物质时的能量损失</td>
+      </tr>
+      <tr>
+        <td><strong>同步辐射</strong>（7.5）</td>
+        <td>相对论性电子在磁场中做圆周运动，向心加速度产生辐射</td>
+        <td>同步辐射光源：极高亮度、高度准直的宽谱 X 射线，是凝聚态物理、生物物理实验的重要工具</td>
+      </tr>
+      <tr>
+        <td><strong>切连科夫辐射</strong>（7.7）</td>
+        <td>带电粒子在介质中运动速度超过介质中的光速（v &gt; c/n）</td>
+        <td>粒子物理探测器（切连科夫探测器）的原理；核反应堆中蓝色辉光的来源</td>
+      </tr>
+    </table>
+    <div class="card card-story">
+      <div class="card-title">📖 同步辐射光源</div>
+      传统 X 射线管亮度有限，而同步辐射比它亮 10¹²倍以上。世界上有许多大型同步辐射装置（如北京的北京同步辐射装置 BSRF、上海光源 SSRF），让生物学家能给蛋白质晶体做 X 射线衍射，让材料科学家能用 X 射线显微镜观察纳米结构……这些都来自运动电荷辐射的基本物理。
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>7.8–7.9 电磁质量与辐射阻尼</h3>
+    <p>
+      一个带电粒子自身的电荷在其周围产生电磁场，这个场反过来作用于电荷本身——这给出一个额外的"电磁质量"和"辐射阻尼力"（Abraham-Lorentz 力）。
+    </p>
+    <p>
+      辐射阻尼使振荡电子的振动衰减，导致<em>谱线具有自然线宽</em>（不是无限细的尖峰）。这是经典电动力学中量子化概念（离散谱线）的最后一瞥。
+    </p>
+    <div class="card card-think">
+      <div class="card-title">🤔 经典电动力学的困境</div>
+      Abraham-Lorentz 力包含加速度的时间导数，导致方程有"超前辐射"解（在力作用前就已经开始加速）等非因果解，以及经典电子自能发散的问题。这些问题直到量子电动力学（QED）才真正被解决——经典电动力学在这里触碰到了自己的边界。
+    </div>
+  </div>
+</div>
+
+<hr class="chapter-divider">
+
+<!-- ===== CHAPTER 8 ===== -->
+<div id="ch8" class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">08</div>
+    <div class="chapter-title-block">
+      <h2>电磁场与介质的相互作用</h2>
+      <p class="chapter-tagline">从散射到超导——电磁场在真实介质中的行为</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>8.1 电子的散射与吸收</h3>
+    <p>
+      把自由电子（或原子内的束缚电子）放入电磁波中，电子受迫振荡，成为二次辐射源。
+    </p>
+    <p>
+      <strong>汤姆孙散射：</strong>自由电子对电磁波的散射，散射截面 σ_T ≈ 6.65×10⁻²⁹ m²（与频率无关）。在高能物理中，X 射线被自由电子散射（康普顿散射）时量子效应才显现——光子能量转移给电子，散射波长增长。
+    </p>
+    <p>
+      <strong>吸收：</strong>在共振频率附近，电子吸收电磁波能量，散射截面急剧增大。这是原子光谱吸收线的经典解释。
+    </p>
+  </div>
+
+  <div class="section">
+    <h3>8.2–8.3 色散：介质为什么有折射率？</h3>
+    <p>
+      <em>色散</em>是指折射率（或波速）随频率变化的现象。彩虹就是色散的典型后果——不同频率的光在水滴中折射角不同。
+    </p>
+    <p>
+      <strong>经典电子模型：</strong>把介质中的电子想象成受弹簧约束（束缚电子）并受电磁波驱动的谐振子。在共振频率 ω₀ 附近：
+    </p>
+    <ul style="margin-left:24px; line-height:2; font-family:'MiSans','PingFang SC','Microsoft YaHei',sans-serif; font-size:0.95em;">
+      <li><strong>正常色散：</strong>远离共振时，折射率随频率升高而增大（棱镜中蓝光偏折更大）</li>
+      <li><strong>反常色散：</strong>在共振吸收区附近，折射率随频率升高而减小，伴随强烈吸收</li>
+    </ul>
+    <p>
+      <strong>导体的色散：</strong>金属中有自由电子，ω = 0 时共振，在低频端是良导体（波迅速衰减），在高频端（超过等离子体频率）变为透明。紫外线能穿透金属薄膜就是这个道理。
+    </p>
+  </div>
+
+  <div class="section">
+    <h3>8.4 超导体电动力学</h3>
+    <p>
+      超导体是电动力学最引人入胜的应用之一：
+    </p>
+    <p>
+      <strong>完全导电性：</strong>电阻为零，意味着维持恒定电流不需要电场（E=0），从欧姆定律的极限出发。
+    </p>
+    <p>
+      <strong>迈斯纳效应：</strong>超导体内部磁场为零（B=0）——即使外加磁场，内部也会通过超导电流把磁通量完全排出。这不是"完全导电"的简单推论（完全导电体只能维持内部磁场不变，不能主动把磁场排出）。迈斯纳效应是超导体区别于完美导体的本质特征。
+    </p>
+    <p>
+      <strong>伦敦方程：</strong>描述超导体中 J 和 A 的关系（J = -(n_s e²/m)A），能推导出磁场穿透深度（伦敦穿透深度 λ_L），说明磁场只能进入超导体表面极薄的一层（通常约 10-500 nm）。
+    </p>
+    <div class="card card-insight">
+      <div class="card-title">💡 超导 = 宏观量子现象</div>
+      经典的伦敦方程现象学地描述了超导，但真正的超导理论（BCS理论，1957年）需要量子力学：超导中电子形成"库珀对"，共同的量子波函数描述宏观量子态。电动力学在这里和量子力学紧密相连——本章最后让经典电动力学优雅地"指向"了量子世界。
+    </div>
+  </div>
+</div>
+
+<hr class="chapter-divider">
+
+<!-- ===== APPENDIX OVERVIEW ===== -->
+<div id="chA" class="chapter">
+  <div class="chapter-header" style="background: linear-gradient(135deg, #f0f4f8, #fff); border-left-color: #888;">
+    <div class="chapter-num" style="color:#888;">附录</div>
+    <div class="chapter-title-block">
+      <h2>数学工具附录：别只是"查字典"</h2>
+      <p class="chapter-tagline">这些数学工具是电动力学的语言，理解了它们才能真正读懂正文</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>附录总览</h3>
+    <table class="compare-table">
+      <tr><th>附录</th><th>内容</th><th>用在哪里</th></tr>
+      <tr><td><strong>A 矢量分析</strong></td><td>梯度、散度、旋度、斯托克斯定理、高斯定理、并矢</td><td>全书每一章都用</td></tr>
+      <tr><td><strong>B 正交曲线坐标</strong></td><td>直角、柱、球坐标下的 ∇ 算符</td><td>分离变量法（第1章），球/柱对称问题</td></tr>
+      <tr><td><strong>C δ函数</strong></td><td>Dirac δ函数的性质与表达</td><td>点电荷的电荷密度，格林函数</td></tr>
+      <tr><td><strong>D 球函数</strong></td><td>勒让德多项式、关联勒让德函数、球谐函数</td><td>球坐标分离变量（第1.6、5.3章）</td></tr>
+      <tr><td><strong>E 柱函数</strong></td><td>贝塞尔函数及其性质</td><td>柱坐标分离变量（第4.5章波导）</td></tr>
+      <tr><td><strong>F 单位制换算</strong></td><td>SI 与高斯单位制的对照</td><td>读其他电动力学教材时（部分用高斯制）</td></tr>
+      <tr><td><strong>G 物理常量</strong></td><td>ε₀, μ₀, c, e, m_e 等常数</td><td>计算时查阅</td></tr>
+    </table>
+    <div class="card card-warn">
+      <div class="card-title">⚠️ 特别提醒：球谐函数和贝塞尔函数</div>
+      这两类特殊函数是分离变量法的"产物"，很多同学感觉它们突然冒出来又复杂又难记。其实它们的出现是必然的——当你在球坐标里分离拉普拉斯方程时，角度部分必然满足勒让德方程，解就是勒让德多项式；柱坐标里的径向方程必然是贝塞尔方程。先理解它们"为什么出现"，再去学具体性质，事半功倍。
+    </div>
+  </div>
+</div>
+
+<hr class="chapter-divider">
+
+<!-- ===== CLOSING ===== -->
+<div class="overview-box" style="margin-top:40px;">
+  <h3>🏁 结语：学完电动力学，你得到了什么？</h3>
+  <p>
+    如果你认真啃完了这本书，你会得到：<br><br>
+    ① <strong>四个方程理解宇宙中所有宏观电磁现象的能力</strong>——从静电到光波，从无线通信到同步辐射，麦克斯韦方程组一以贯之。<br><br>
+    ② <strong>相对论时空观的深刻感受</strong>——电磁场和相对论是一体的，这是物理学最优美的统一之一。<br><br>
+    ③<strong>场论思维的初步建立</strong>——把物理规律写成场的偏微分方程，这是量子场论、广义相对论的共同语言。电动力学是学习这些更深理论的必经之路。<br><br>
+    ④ <strong>分析能力的全面提升</strong>——矢量分析、特殊函数、格林函数……这些数学工具在所有物理分支和工程中都反复出现。<br><br>
+    电动力学不只是物理专业的一门课，它是整个现代物理大厦的一根支柱。能够掌握它，是你作为物理人或工程人的核心竞争力之一。🌸
+  </p>
+</div>
+
+</div><!-- end main-wrapper -->
+
+<footer class="footer">
+  <p>📚 本讲义依据虞福春、郑春开著《电动力学》（第三版，北京大学出版社）编写 · 仅供学习参考</p>
+  <p style="margin-top:6px; opacity:0.7;">理解优先 · 思想为本 · 愿你学有所获 🌸</p>
+</footer>
+
+</body>
+</html>

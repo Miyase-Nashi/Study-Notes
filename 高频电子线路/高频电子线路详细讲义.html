@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高频电子电路 · 详细复习讲义（王卫东第三版）</title>
+<style>
+:root {
+  --bg:#f8f9fc;
+  --surface:#ffffff;
+  --border:#e5e7ef;
+  --accent:#2563eb;
+  --accent2:#7c3aed;
+  --green:#16a34a;
+  --red:#dc2626;
+  --orange:#d97706;
+  --text:#1e2330;
+  --text-dim:#6b7280;
+  --highlight:#fef3c7;
+  --highlight-border:#fbbf24;
+  --star:#f59e0b;
+  --tag-bg:#eff6ff;
+  --tag-c:#1d4ed8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.8;}
+a{color:var(--accent);text-decoration:none}
+
+/* ===== 顶部 ===== */
+.hero{background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 40%,#4338ca 100%);color:#fff;padding:48px 24px 36px;text-align:center;}
+.hero .sub{font-size:13px;opacity:.75;margin-bottom:8px;letter-spacing:2px}
+.hero h1{font-size:28px;font-weight:700;margin-bottom:8px}
+.hero p{opacity:.85;font-size:14px;max-width:580px;margin:0 auto}
+
+/* ===== 目录 ===== */
+.toc-wrap{max-width:900px;margin:24px auto;padding:0 16px}
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px 28px}
+.toc h2{font-size:16px;margin-bottom:16px;color:var(--accent)}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;cursor:pointer;transition:.15s;font-size:14px}
+.toc-item:hover{background:#eff6ff}
+.toc-num{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700}
+.toc-num.n0{background:#7c3aed}
+@media(max-width:600px){.toc-grid{grid-template-columns:1fr}}
+
+/* ===== 主体 ===== */
+.main{max-width:900px;margin:0 auto;padding:0 16px 64px}
+
+/* ===== 章节卡片 ===== */
+.chapter{background:var(--surface);border:1px solid var(--border);border-radius:16px;margin-bottom:32px;overflow:hidden}
+.ch-header{padding:20px 28px 16px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:16px}
+.ch-num{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;flex-shrink:0}
+.n0{background:linear-gradient(135deg,#7c3aed,#a78bfa)}
+.n1{background:linear-gradient(135deg,#1d4ed8,#60a5fa)}
+.n2{background:linear-gradient(135deg,#0f766e,#34d399)}
+.n3{background:linear-gradient(135deg,#b45309,#fbbf24)}
+.n4{background:linear-gradient(135deg,#dc2626,#f87171)}
+.n5{background:linear-gradient(135deg,#7c3aed,#c084fc)}
+.n6{background:linear-gradient(135deg,#0369a1,#38bdf8)}
+.n7{background:linear-gradient(135deg,#15803d,#4ade80)}
+.n8{background:linear-gradient(135deg,#9d174d,#f472b6)}
+.n9{background:linear-gradient(135deg,#374151,#9ca3af)}
+.ch-meta h2{font-size:19px;margin-bottom:4px}
+.ch-meta p{font-size:13px;color:var(--text-dim)}
+.ch-body{padding:20px 28px 28px}
+
+/* ===== 小节 ===== */
+.sec{margin-bottom:24px}
+.sec-title{font-size:16px;font-weight:700;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:8px}
+.sec-title .icon{font-size:18px}
+
+/* ===== 提示盒子 ===== */
+.box{border-radius:10px;padding:14px 16px;margin:12px 0;font-size:14px;line-height:1.75}
+.box-blue{background:#eff6ff;border-left:4px solid #2563eb}
+.box-green{background:#f0fdf4;border-left:4px solid #16a34a}
+.box-yellow{background:#fffbeb;border-left:4px solid #f59e0b}
+.box-red{background:#fef2f2;border-left:4px solid #dc2626}
+.box-purple{background:#faf5ff;border-left:4px solid #7c3aed}
+.box-gray{background:#f9fafb;border-left:4px solid #9ca3af}
+
+/* ===== 重点标注 ===== */
+.star{display:inline-block;background:#fef3c7;color:#b45309;border:1px solid #fbbf24;border-radius:4px;font-size:11px;padding:1px 6px;font-weight:700;vertical-align:middle;margin-left:4px}
+.star2{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+.star3{background:#ede9fe;color:#6d28d9;border-color:#c4b5fd}
+.must{display:inline-flex;align-items:center;gap:4px;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:6px;font-size:12px;padding:2px 8px;font-weight:700;vertical-align:middle;margin:2px 4px}
+
+/* ===== 公式卡 ===== */
+.formula{background:#f8f9fc;border:1px solid #c7d2fe;border-radius:8px;padding:12px 16px;margin:10px 0;font-family:monospace;font-size:14px;line-height:1.8}
+.formula-label{font-family:inherit;font-size:12px;color:var(--accent);font-weight:700;margin-bottom:4px}
+
+/* ===== 对比表格 ===== */
+.compare{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+.compare th{background:#eff6ff;padding:9px 12px;border:1px solid var(--border);font-weight:700;text-align:left}
+.compare td{padding:8px 12px;border:1px solid var(--border);vertical-align:top}
+.compare tr:nth-child(even) td{background:#f9fafb}
+.compare td strong{color:var(--accent)}
+
+/* ===== 知识树 ===== */
+.tree{list-style:none;padding-left:0}
+.tree li{padding:5px 0 5px 24px;position:relative;font-size:14px}
+.tree li::before{content:"▸";position:absolute;left:6px;color:var(--accent);font-size:11px;top:7px}
+.tree li.level2{padding-left:44px}
+.tree li.level2::before{content:"◦";color:var(--text-dim)}
+
+/* ===== 重点圈画标签 ===== */
+.key-points{background:linear-gradient(135deg,#fff7ed,#fef3c7);border:2px solid var(--highlight-border);border-radius:12px;padding:16px 18px;margin:14px 0}
+.key-points h4{color:#b45309;margin-bottom:10px;font-size:14px;display:flex;align-items:center;gap:6px}
+.kp-list{display:flex;flex-wrap:wrap;gap:8px}
+.kp-tag{background:#fff;border:1px solid var(--highlight-border);border-radius:20px;padding:4px 14px;font-size:13px;color:#92400e;font-weight:500}
+.kp-tag.red{border-color:#fca5a5;color:#991b1b;background:#fef2f2}
+.kp-tag.purple{border-color:#c4b5fd;color:#5b21b6;background:#faf5ff}
+
+/* ===== 方法论框 ===== */
+.method{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:18px 20px;margin:14px 0}
+.method h4{color:#15803d;margin-bottom:10px;font-size:15px}
+
+/* ===== 章节内部导航 ===== */
+.subsec-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.subsec-tag{background:var(--tag-bg);color:var(--tag-c);border-radius:20px;padding:4px 12px;font-size:12px;border:1px solid #bfdbfe}
+
+/* ===== 分割线 ===== */
+.sep{border:none;border-top:1px dashed var(--border);margin:18px 0}
+
+/* ===== 浮动目录按钮 ===== */
+.back-top{position:fixed;bottom:24px;right:24px;background:var(--accent);color:#fff;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(37,99,235,.35);font-size:18px;z-index:999;text-decoration:none}
+
+code{background:#f1f5f9;padding:2px 6px;border-radius:4px;font-family:monospace;font-size:13px;color:#4f46e5}
+p{margin-bottom:8px}
+ul,ol{padding-left:20px;margin-bottom:8px}
+ul li,ol li{margin-bottom:4px;font-size:14px}
+h3{font-size:15px;margin:14px 0 8px;color:var(--text)}
+strong{color:var(--text)}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="sub">王卫东编著 · 高频电子电路 第三版</div>
+  <h1>高频电子线路 · 详细复习讲义</h1>
+  <p>直白语言 · 逻辑脉络 · 重点圈画 · 九章全覆盖 · 考研与期末通用</p>
+</div>
+
+<!-- 目录 -->
+<div class="toc-wrap">
+<div class="toc" id="top">
+  <h2>📑 目录</h2>
+  <div class="toc-grid">
+    <a class="toc-item" href="#ch0"><div class="toc-num n0">0</div>总导论：先搞明白这门课在做什么</a>
+    <a class="toc-item" href="#ch1"><div class="toc-num n1">1</div>高频小信号谐振放大器</a>
+    <a class="toc-item" href="#ch2"><div class="toc-num n2">2</div>高频功率放大器</a>
+    <a class="toc-item" href="#ch3"><div class="toc-num n3">3</div>正弦波振荡器</a>
+    <a class="toc-item" href="#ch4"><div class="toc-num n4">4</div>频率变换电路基础</a>
+    <a class="toc-item" href="#ch5"><div class="toc-num n5">5</div>振幅调制、解调及混频</a>
+    <a class="toc-item" href="#ch6"><div class="toc-num n6">6</div>角度调制与解调</a>
+    <a class="toc-item" href="#ch7"><div class="toc-num n7">7</div>反馈控制电路</a>
+    <a class="toc-item" href="#ch8"><div class="toc-num n8">8</div>数字调制与解调</a>
+    <a class="toc-item" href="#ch9"><div class="toc-num n9">9</div>软件无线电基础</a>
+  </div>
+</div>
+</div>
+
+<div class="main">
+
+<!-- ══════════════════ CH0 总导论 ══════════════════ -->
+<div class="chapter" id="ch0">
+  <div class="ch-header">
+    <div class="ch-num n0">0</div>
+    <div class="ch-meta">
+      <h2>总导论：先搞明白这门课在做什么</h2>
+      <p>建立整体认知 · 方法论 · 学习路径 · 重点地图</p>
+    </div>
+  </div>
+  <div class="ch-body">
+
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🌍</span>这门课的终极问题是什么？</div>
+      <div class="box box-blue">
+        <strong>一句话：如何把信息从一个地方无线传送到另一个地方？</strong><br>
+        你对着手机说话，声音变成电信号，被"搬"到几百MHz的无线电波上发射出去，另一端接收、还原——这整个过程，高频电子线路贯穿始终。
+      </div>
+      <p>这门课解决三大类问题：</p>
+      <ol>
+        <li><strong>放大</strong>：微弱的高频信号如何放大而不失真、不引入太多噪声？（第1、2章）</li>
+        <li><strong>产生</strong>：如何产生一个稳定的高频正弦载波？（第3章）</li>
+        <li><strong>变换</strong>：如何把低频信息"贴"到高频载波上（调制），以及收到后怎么"撕"下来（解调）？（第4～6章）</li>
+        <li><strong>控制</strong>：如何自动维持幅度稳定、频率精准？（第7章）</li>
+        <li><strong>数字化</strong>：当信息变成0和1之后，怎么调制和解调？（第8章）</li>
+        <li><strong>软件化</strong>：能不能用软件代替硬件电路做上面这些事？（第9章）</li>
+      </ol>
+    </div>
+
+    <hr class="sep">
+
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🏗️</span>高频与低频的本质区别——为什么要单独开一门课？</div>
+      <p>低频（音频、直流）电路里，电容电感的影响可以忽略，电线就是导体，分析相对简单。但一旦频率升到几MHz乃至GHz级别，三件事就"炸"了：</p>
+      <table class="compare">
+        <tr><th>问题</th><th>低频</th><th>高频</th></tr>
+        <tr><td><strong>电抗</strong></td><td>电容、电感影响可忽略</td><td>电抗 X = ωL 和 1/ωC 极大，主导电路行为</td></tr>
+        <tr><td><strong>线路</strong></td><td>导线视为短路</td><td>导线有分布电感，"地"不再是理想等位点</td></tr>
+        <tr><td><strong>晶体管</strong></td><td>纯阻性等效</td><td>极间电容（C<sub>be</sub>、C<sub>ce</sub>）不可忽略，增益随频率下降</td></tr>
+        <tr><td><strong>核心工具</strong></td><td>运放、RC滤波</td><td>LC谐振回路、传输线、微波元件</td></tr>
+      </table>
+      <div class="box box-yellow">
+        <strong>核心洞见：</strong>LC谐振回路是整本书的灵魂。它像一个精密的"音叉"，在某个固定频率上产生强烈共振，其他频率统统被压制。放大器、振荡器、调制解调全都依赖它选频。
+      </div>
+    </div>
+
+    <hr class="sep">
+
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🗺️</span>整本书的知识地图（一张图理解全书结构）</div>
+      <div class="box box-purple">
+        <strong>主线：一个无线通信系统的完整链路</strong><br><br>
+        【信息源】→ <strong>调制器</strong>（第5、6章）<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↑ 需要 <strong>载波振荡器</strong>（第3章）<br>
+        → <strong>功率放大器</strong>（第2章）→ 天线发射<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+        天线接收 → <strong>小信号放大器</strong>（第1章）→ <strong>混频器</strong>（第4、5章）<br>
+        → <strong>解调器</strong>（第5、6章）→ 【信息恢复】<br><br>
+        贯穿全程：<strong>锁相环 / AGC / AFC</strong>（第7章）自动维持稳定<br>
+        底层支撑：<strong>LC谐振回路</strong>（第1章）无处不在
+      </div>
+    </div>
+
+    <hr class="sep">
+
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🧠</span>学这门课的方法论——真正管用的建议</div>
+      <div class="method">
+        <h4>方法一：每个电路先问"它要干什么"，再问"怎么干的"</h4>
+        <p>不要上来就背公式。先搞清楚：这个电路的输入是什么？输出是什么？它把输入变换成输出的物理机制是什么？公式只是描述这个机制的数学语言。</p>
+      </div>
+      <div class="method">
+        <h4>方法二：抓住"矛盾对"，所有取舍都是在矛盾对中展开的</h4>
+        <ul>
+          <li><strong>选择性 ↔ 通频带</strong>（Q越高、选择性越好、带宽越窄）</li>
+          <li><strong>增益 ↔ 稳定性</strong>（小信号放大器）</li>
+          <li><strong>效率 ↔ 失真</strong>（功率放大器，丙类最高效但严重失真，需要谐振回路还原）</li>
+          <li><strong>频偏灵敏度 ↔ 噪声抑制</strong>（角度调制）</li>
+          <li><strong>带宽 ↔ 抗噪性</strong>（调制方式选择）</li>
+        </ul>
+      </div>
+      <div class="method">
+        <h4>方法三：用"功能模块"思维拆解系统题</h4>
+        <p>遇到系统框图题，每个方框是一个功能模块。先搞清楚每个模块的输入/输出信号特征（频率、幅度、调制类型），再分析信号流。不要陷入某个模块内部的细节。</p>
+      </div>
+      <div class="method">
+        <h4>方法四：重点记忆"临界条件"和"极值状态"</h4>
+        <p>考题极爱考临界和极值：振荡器的起振/平衡/稳定条件；功放的欠压/过压/临界状态；包络检波的惰性失真/负峰切割失真临界；锁相环的捕获/跟踪范围。每章至少有一对这样的"临界题"。</p>
+      </div>
+      <div class="method">
+        <h4>方法五：把公式归纳成"有话可说"的结构</h4>
+        <p>每个公式至少能回答：①这个量是什么（物理意义）②增大/减小某参数时它如何变化（定性分析）③在哪个极端条件下退化成简单形式（特殊值）。做到这三点，考试填空计算都能应对。</p>
+      </div>
+    </div>
+
+    <hr class="sep">
+
+    <div class="sec">
+      <div class="sec-title"><span class="icon">⭐</span>各章重要程度与考点密度（结合复习提纲）</div>
+      <table class="compare">
+        <tr>
+          <th>章节</th><th>重要程度</th><th>提纲重点</th><th>典型题型</th>
+        </tr>
+        <tr>
+          <td><strong>第1章</strong> 小信号放大器</td>
+          <td><span class="star">★★★★★</span></td>
+          <td>LC选频网络·Q值·抽头变换·增益计算·噪声系数</td>
+          <td>计算题·分析题</td>
+        </tr>
+        <tr>
+          <td><strong>第2章</strong> 功率放大器</td>
+          <td><span class="star">★★★★★</span></td>
+          <td>丙类工作状态·折线分析·三种工作状态·效率计算</td>
+          <td>分析题·计算题</td>
+        </tr>
+        <tr>
+          <td><strong>第3章</strong> 振荡器</td>
+          <td><span class="star">★★★★★</span></td>
+          <td>起振/平衡/稳定条件·三端式判断·晶振·相位噪声</td>
+          <td>判断题·分析题</td>
+        </tr>
+        <tr>
+          <td><strong>第4章</strong> 频率变换基础</td>
+          <td><span class="star star2">★★★★</span></td>
+          <td>非线性分析·模拟乘法器·频谱搬移</td>
+          <td>概念题·分析题</td>
+        </tr>
+        <tr>
+          <td><strong>第5章</strong> 振幅调制解调</td>
+          <td><span class="star">★★★★★</span></td>
+          <td>AM/DSB/SSB·功率关系·包络检波失真·混频</td>
+          <td>计算题·分析题</td>
+        </tr>
+        <tr>
+          <td><strong>第6章</strong> 角度调制解调</td>
+          <td><span class="star star2">★★★★</span></td>
+          <td>FM调制指数·Carson带宽·鉴频·抗噪性</td>
+          <td>计算题·概念题</td>
+        </tr>
+        <tr>
+          <td><strong>第7章</strong> 反馈控制电路</td>
+          <td><span class="star star2">★★★★</span></td>
+          <td>AGC·AFC·锁相环原理·捕获/跟踪范围</td>
+          <td>概念题·分析题</td>
+        </tr>
+        <tr>
+          <td><strong>第8章</strong> 数字调制</td>
+          <td><span class="star star3">★★★</span></td>
+          <td>ASK/FSK/PSK/DPSK原理·星座图·误码率</td>
+          <td>概念题</td>
+        </tr>
+        <tr>
+          <td><strong>第9章</strong> 软件无线电</td>
+          <td><span class="star star3">★★</span></td>
+          <td>概念·ADC位置·DSP模块</td>
+          <td>概念题</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════ CH1 ══════════════════ -->
+<div class="chapter" id="ch1">
+  <div class="ch-header">
+    <div class="ch-num n1">1</div>
+    <div class="ch-meta">
+      <h2>第一章 · 高频小信号谐振放大器</h2>
+      <p>LC选频网络 · 调谐放大器 · 集中选频 · 噪声理论</p>
+    </div>
+  </div>
+  <div class="ch-body">
+
+    <div class="subsec-list">
+      <span class="subsec-tag">1.1 LC选频网络</span>
+      <span class="subsec-tag">1.2 高频小信号调谐放大器</span>
+      <span class="subsec-tag">1.3 集中选频放大器</span>
+      <span class="subsec-tag">1.4 电噪声</span>
+    </div>
+
+    <div class="key-points">
+      <h4>🎯 本章提纲重点圈画</h4>
+      <div class="kp-list">
+        <span class="kp-tag red">谐振频率公式</span>
+        <span class="kp-tag red">品质因数Q的三种定义</span>
+        <span class="kp-tag red">通频带BW与Q的关系</span>
+        <span class="kp-tag red">并联谐振阻抗公式</span>
+        <span class="kp-tag">抽头变换：接入系数p</span>
+        <span class="kp-tag">电压增益 Av 计算</span>
+        <span class="kp-tag">噪声系数NF定义</span>
+        <span class="kp-tag purple">级联放大器带宽</span>
+        <span class="kp-tag purple">Friis噪声公式</span>
+      </div>
+    </div>
+
+    <!-- 1.1 LC选频网络 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">📡</span>1.1 LC选频网络（谐振回路）</div>
+
+      <p><strong>为什么要用谐振回路？</strong>高频信号中混杂着各种频率的干扰。谐振回路的阻抗在谐振频率 f₀ 处达到极值，使该频率的信号"通过"，其余频率被大幅衰减——这就是选频。</p>
+
+      <h3>（一）串联谐振回路</h3>
+      <div class="formula">
+        <div class="formula-label">谐振频率</div>
+        f₀ = 1/(2π√LC) &nbsp; → &nbsp; 此时 ω₀L = 1/(ω₀C)，虚部互消
+      </div>
+      <div class="formula">
+        <div class="formula-label">品质因数 Q（串联）</div>
+        Q = ω₀L/R = 1/(ω₀CR) = (1/R)√(L/C) &nbsp;&nbsp; （R 是回路总电阻）
+      </div>
+      <div class="formula">
+        <div class="formula-label">通频带（-3dB带宽）</div>
+        BW = f₀/Q &nbsp;&nbsp; ← 这个关系极重要，贯穿全书！
+      </div>
+
+      <div class="box box-blue">
+        <strong>串联谐振时的4个关键特性</strong>（必背，常考填空）<br>
+        ① 阻抗 Z = R，为<strong>最小值</strong>，呈<strong>纯阻性</strong><br>
+        ② 电路中电流 I = U/R，为<strong>最大值</strong><br>
+        ③ 电感两端电压 U<sub>L</sub> = Q·U（谐振电压增大 Q 倍！）<br>
+        ④ 电容两端电压 U<sub>C</sub> = Q·U，且 U<sub>L</sub> 与 U<sub>C</sub> 大小相等、方向相反
+      </div>
+
+      <div class="box box-yellow">
+        <strong>阻抗性质随频率变化（常考判断）</strong><br>
+        ω &lt; ω₀ → 容性（电容阻抗占主导）<br>
+        ω = ω₀ → 纯阻性<br>
+        ω &gt; ω₀ → 感性（电感阻抗占主导）
+      </div>
+
+      <h3>（二）并联谐振回路 <span class="must">⭐重点</span></h3>
+      <p>实际高频电路中放大器的负载几乎都用并联谐振回路，比串联更常见！</p>
+      <div class="formula">
+        <div class="formula-label">并联谐振频率（工程近似，Q≥10时误差&lt;1%）</div>
+        f₀ ≈ 1/(2π√LC)
+      </div>
+      <div class="formula">
+        <div class="formula-label">并联谐振阻抗（等效并联电阻）</div>
+        R<sub>p</sub> = Q·ω₀L = Q/(ω₀C) = Q²·r &nbsp;&nbsp; （r 是线圈电阻）
+      </div>
+      <div class="formula">
+        <div class="formula-label">品质因数 Q（并联，有载）</div>
+        Q<sub>L</sub> = R<sub>总</sub>/(ω₀L) = ω₀C·R<sub>总</sub> &nbsp;&nbsp; （R<sub>总</sub> 含外接负载）
+      </div>
+      <div class="box box-blue">
+        <strong>并联谐振时的特性</strong><br>
+        ① 阻抗 Z<sub>p</sub> = R<sub>p</sub>，为<strong>最大值</strong>，呈<strong>纯阻性</strong><br>
+        ② 电流源激励下，回路电压<strong>最大</strong><br>
+        ③ 外接负载会降低回路 Q 值（有载Q &lt; 空载Q）<br>
+        ④ 抑制谐振频率以外的信号（选频作用）
+      </div>
+
+      <h3>（三）阻抗变换与抽头回路 <span class="must">⭐重点</span></h3>
+      <p>放大器的内阻和外接负载会"并联"到谐振回路上，降低 Q 值。为了减小这种影响，采用<strong>部分接入</strong>（抽头）技术。</p>
+      <div class="formula">
+        <div class="formula-label">接入系数 p（电感抽头）</div>
+        p = L<sub>1</sub>/L（电容分压时 p = C/C<sub>1</sub>）&nbsp;&nbsp; 0 &lt; p ≤ 1
+      </div>
+      <div class="formula">
+        <div class="formula-label">阻抗变换关系（变换到全回路两端）</div>
+        R'<sub>L</sub> = R<sub>L</sub>/p² &nbsp;&nbsp; （外接负载被"放大"了 1/p² 倍，对回路影响减小）
+      </div>
+      <div class="box box-green">
+        <strong>直觉理解接入系数</strong>：抽头位置越靠近中间（p越小），外接设备"看到"的回路阻抗越大（信号越弱），但对回路的阻尼也越小（Q降低得少）。这是一种阻抗匹配的折中工具。
+      </div>
+      <p>三种常见抽头方式：</p>
+      <ul>
+        <li><strong>电感抽头</strong>（自耦变压器型）：线圈中间引出一个抽头</li>
+        <li><strong>电容分压</strong>（两电容串联分压）：常用于 Colpitts 型电路</li>
+        <li><strong>变压器耦合</strong>：用互感线圈隔离，灵活调整匝数比</li>
+      </ul>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 1.2 调谐放大器 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🔬</span>1.2 高频小信号调谐放大器</div>
+      <p>用谐振回路作为放大器的负载，这样放大器只对谐振频率附近的信号有高增益，其余频率增益很低——这就是"调谐"的含义。</p>
+
+      <h3>晶体管高频等效电路（混合π模型）</h3>
+      <p>高频时，三极管不再是纯阻性元件，需要考虑：</p>
+      <ul>
+        <li><strong>r<sub>b'e</sub></strong>：基极与发射极间等效电阻（影响输入阻抗）</li>
+        <li><strong>C<sub>b'e</sub></strong>：发射结电容（随频率增大，阻抗降低，增益下降）</li>
+        <li><strong>C<sub>b'c</sub></strong>（反馈电容）：<strong>最危险！</strong>会产生内反馈，可能导致自激振荡</li>
+        <li><strong>g<sub>m</sub>·v<sub>b'e</sub></strong>：受控电流源，决定放大作用</li>
+      </ul>
+
+      <h3>单调谐放大器的关键指标 <span class="must">⭐必考</span></h3>
+      <div class="formula">
+        <div class="formula-label">谐振电压增益（单调谐）</div>
+        |A<sub>u0</sub>| = g<sub>m</sub> · R<sub>p总</sub> &nbsp;&nbsp; （R<sub>p总</sub> = R<sub>p</sub>‖R<sub>i</sub>‖R<sub>o</sub>，含所有并联阻抗）
+      </div>
+      <div class="formula">
+        <div class="formula-label">谐振功率增益</div>
+        A<sub>p</sub> = P<sub>L</sub>/P<sub>in</sub> = g<sub>m</sub>² · R<sub>L</sub> / (4g<sub>b'e</sub>) （最大可用增益形式）
+      </div>
+      <div class="formula">
+        <div class="formula-label">单调谐放大器通频带</div>
+        BW = f₀/Q<sub>L</sub> = f₀·G<sub>总</sub>/(ω₀C) &nbsp;&nbsp; G<sub>总</sub>为回路总电导
+      </div>
+
+      <div class="box box-yellow">
+        <strong>增益-带宽积（放大器基本矛盾）</strong><br>
+        |A<sub>u0</sub>| · BW = g<sub>m</sub>/(2πC) = 常数！<br>
+        想要增益高，带宽就窄；想要带宽宽，增益就低。这是<strong>单调谐放大器无法突破的基本矛盾</strong>。
+      </div>
+
+      <h3>稳定性：中和法与失配法</h3>
+      <p>反馈电容 C<sub>b'c</sub> 会把输出信号反馈到输入，可能引起自激。</p>
+      <ul>
+        <li><strong>中和法</strong>：加一个中和电容 C<sub>N</sub>，使其反馈与 C<sub>b'c</sub> 的反馈相消</li>
+        <li><strong>失配法</strong>：故意让信号源/负载阻抗偏离匹配，以降低增益换取稳定性</li>
+        <li><strong>共射-共基（叠加组态）</strong>：CB 级的 C<sub>b'c</sub> 等效极小，本质稳定</li>
+      </ul>
+
+      <h3>多级调谐放大器</h3>
+      <div class="formula">
+        <div class="formula-label">m级单调谐级联的通频带</div>
+        BW<sub>m</sub> = BW<sub>1</sub> · √(2^(1/m) - 1) &nbsp;&nbsp; （每增加一级，带宽缩窄）
+      </div>
+      <div class="box box-blue">
+        <strong>记忆规律</strong>：级数越多，总带宽越窄（各级谐振曲线乘积更尖锐），但总增益增大（分贝相加）。工程上常用2~3级单调谐，或1~2级双调谐。
+      </div>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 1.3 集中选频 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🔧</span>1.3 集中选频放大器</div>
+      <p>传统调谐放大器每一级都需要单独调谐，十分麻烦。<strong>集中选频放大器</strong>的思路是：把宽带放大和选频分开——先用多级宽带放大器把信号放大，再集中用一个高性能滤波器（如陶瓷滤波器、声表面波滤波器）进行选频。</p>
+      <ul>
+        <li>优点：滤波器特性稳定，不需调谐，一致性好，适合大批量生产</li>
+        <li>常见滤波器：LC集中滤波器、陶瓷滤波器（455kHz中频常用）、SAW（声表面波）滤波器（TV/手机常用）</li>
+        <li>中频放大器（IF Amp）就是集中选频放大器的典型应用</li>
+      </ul>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 1.4 电噪声 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">📊</span>1.4 电噪声</div>
+
+      <h3>噪声的来源</h3>
+      <ul>
+        <li><strong>热噪声（Johnson噪声）</strong>：电阻中自由电子热运动产生，与绝对温度成正比</li>
+        <li><strong>散粒噪声</strong>：载流子离散性，在晶体管PN结中明显</li>
+        <li><strong>1/f噪声（闪烁噪声）</strong>：频率越低越严重，低频 MOSFET 放大器中尤为突出</li>
+      </ul>
+
+      <div class="formula">
+        <div class="formula-label">热噪声功率（等效噪声功率）</div>
+        P<sub>n</sub> = kTB &nbsp;&nbsp; k=玻尔兹曼常数，T=热力学温度，B=带宽
+      </div>
+      <div class="formula">
+        <div class="formula-label">热噪声等效电压（均方根）</div>
+        V<sub>n</sub> = √(4kTBR) &nbsp;&nbsp; R=电阻值
+      </div>
+
+      <h3>噪声系数 NF <span class="must">⭐必考</span></h3>
+      <div class="formula">
+        <div class="formula-label">噪声系数定义</div>
+        NF = SNR<sub>in</sub> / SNR<sub>out</sub> &nbsp;（≥1，越接近1越好）<br>
+        F(dB) = 10·log₁₀(NF)
+      </div>
+      <div class="box box-blue">
+        <strong>物理含义</strong>：NF 描述放大器"自己引入了多少噪声"。NF=1表示完全不引入噪声（理想），NF=2表示信噪比降低了一半（引入了与输入等量的噪声功率）。
+      </div>
+
+      <div class="formula">
+        <div class="formula-label">Friis级联噪声公式（多级放大器）</div>
+        F<sub>总</sub> = F₁ + (F₂-1)/G₁ + (F₃-1)/(G₁G₂) + …
+      </div>
+      <div class="box box-green">
+        <strong>关键结论</strong>：第一级对总噪声影响最大！第二级被 G₁ 除，G₁ 越大，第二级噪声影响越小。所以接收机前置放大器（LNA，低噪声放大器）的噪声系数最关键。
+      </div>
+
+      <h3>噪声温度</h3>
+      <p>等效噪声温度 T<sub>e</sub> = T₀(NF-1)（T₀=290K），常用于卫星接收机评价，比 NF 在小数值时更直观。</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════ CH2 ══════════════════ -->
+<div class="chapter" id="ch2">
+  <div class="ch-header">
+    <div class="ch-num n2">2</div>
+    <div class="ch-meta">
+      <h2>第二章 · 高频功率放大器</h2>
+      <p>丙类工作 · 折线分析 · 三种状态 · 集成功放 · 宽带功放</p>
+    </div>
+  </div>
+  <div class="ch-body">
+
+    <div class="subsec-list">
+      <span class="subsec-tag">2.1 工作原理</span>
+      <span class="subsec-tag">2.2 动态分析（折线法）</span>
+      <span class="subsec-tag">2.3 实用电路</span>
+      <span class="subsec-tag">2.4 集成功放简介</span>
+      <span class="subsec-tag">2.5 宽带功放与功率合成</span>
+    </div>
+
+    <div class="key-points">
+      <h4>🎯 本章提纲重点圈画</h4>
+      <div class="kp-list">
+        <span class="kp-tag red">丙类工作原理（为何高效？）</span>
+        <span class="kp-tag red">折线近似法·电流分解系数</span>
+        <span class="kp-tag red">三种工作状态（欠/临/过压）</span>
+        <span class="kp-tag red">效率 η 与导通角 θ 的关系</span>
+        <span class="kp-tag">集电极调幅原理</span>
+        <span class="kp-tag purple">功率合成电路</span>
+      </div>
+    </div>
+
+    <!-- 2.1 工作原理 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">⚡</span>2.1 工作原理——为什么丙类能高效率？</div>
+
+      <p>普通甲类放大器晶体管始终导通（效率理论最高50%），浪费大量电能变成热量。高频功放需要输出几W乃至数百W的信号，效率至关重要。</p>
+
+      <div class="box box-blue">
+        <strong>核心思想</strong>：让晶体管只在信号峰值附近短暂导通（每周期只有一小段时间有电流），导通时间短 → 集电极电流是尖顶脉冲 → 平均耗散功率小 → 效率高！<br>
+        代价：输出电流严重失真（不是正弦波）→ 用<strong>并联谐振回路</strong>滤波，只取基波分量 → 输出还是正弦波！
+      </div>
+
+      <h3>工作状态分类</h3>
+      <table class="compare">
+        <tr><th>工作类型</th><th>导通角 θ</th><th>理论效率</th><th>应用场合</th></tr>
+        <tr><td>甲类 (A类)</td><td>θ = 180°</td><td>≤ 50%</td><td>小信号线性放大、音频</td></tr>
+        <tr><td>乙类 (B类)</td><td>θ = 90°</td><td>≤ 78.5%</td><td>推挽功放</td></tr>
+        <tr><td>丙类 (C类)</td><td>θ &lt; 90°</td><td>可达85%以上</td><td>高频窄带功放 ← 本章重点</td></tr>
+        <tr><td>丁类/戊类</td><td>开关工作</td><td>理论100%</td><td>开关电源、数字RF</td></tr>
+      </table>
+
+      <div class="formula">
+        <div class="formula-label">导通角 θ（半通角）</div>
+        cos θ = -V<sub>bias</sub>/V<sub>im</sub> &nbsp;&nbsp; （V<sub>bias</sub> 为偏置，V<sub>im</sub> 为输入幅度）<br>
+        θ 越小 → 脉冲越窄 → 效率越高，但基波分量越小
+      </div>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 2.2 动态分析 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">📐</span>2.2 动态分析——折线近似法 <span class="must">⭐核心</span></div>
+
+      <p>晶体管特性曲线是非线性的，真正计算极难。<strong>折线近似</strong>是把曲线用几段直线代替，大幅简化计算，精度足够工程使用。</p>
+
+      <h3>集电极电流波形分解</h3>
+      <p>在丙类工作时，集电极电流 i<sub>c</sub> 是尖顶余弦脉冲，可展开为傅里叶级数：</p>
+      <div class="formula">
+        i<sub>c</sub> = I<sub>c0</sub> + I<sub>c1m</sub>cosωt + I<sub>c2m</sub>cos2ωt + …<br><br>
+        I<sub>c0</sub>：直流分量（电源供电）<br>
+        I<sub>c1m</sub>：基波分量（有用输出，幅值最大）<br>
+        I<sub>c2m</sub>，I<sub>c3m</sub>，…：谐波（由谐振回路滤除）
+      </div>
+      <div class="formula">
+        <div class="formula-label">各分量与峰值电流 I<sub>cmax</sub> 的关系（通过分解系数 α）</div>
+        I<sub>cnm</sub> = α<sub>n</sub>(θ) · I<sub>cmax</sub><br>
+        α₀(θ)：直流分解系数（θ=70°时≈0.253）<br>
+        α₁(θ)：基波分解系数（θ=70°时≈0.436，最大值在θ≈70°附近）
+      </div>
+
+      <h3>功率与效率</h3>
+      <div class="formula">
+        <div class="formula-label">集电极输出功率 P₁</div>
+        P₁ = (1/2)·I<sub>c1m</sub>·V<sub>cm</sub> = (1/2)·I<sub>c1m</sub>²·R<sub>p</sub>
+      </div>
+      <div class="formula">
+        <div class="formula-label">电源供给功率 P<sub>DC</sub></div>
+        P<sub>DC</sub> = V<sub>CC</sub>·I<sub>c0</sub>
+      </div>
+      <div class="formula">
+        <div class="formula-label">集电极效率 η</div>
+        η = P₁/P<sub>DC</sub> = (1/2)·(I<sub>c1m</sub>/I<sub>c0</sub>)·(V<sub>cm</sub>/V<sub>CC</sub>)
+          = (1/2)·(α₁/α₀)·ξ &nbsp;&nbsp; ξ为电压利用系数
+      </div>
+
+      <h3>三种工作状态（最重要！）<span class="must">⭐必考</span></h3>
+      <table class="compare">
+        <tr>
+          <th>状态</th><th>集电极电压 V<sub>cm</sub> 与 V<sub>CC</sub></th><th>特征</th><th>集电极电流波形</th>
+        </tr>
+        <tr>
+          <td><strong>欠压状态</strong></td>
+          <td>V<sub>cm</sub> 较小（负载小）</td>
+          <td>工作点在"饱和区"以外；输出功率随 V<sub>cm</sub> 增大而增大</td>
+          <td>尖顶余弦脉冲</td>
+        </tr>
+        <tr>
+          <td><strong>临界状态</strong></td>
+          <td>V<sub>cm</sub> = V<sub>CC</sub> - V<sub>ces</sub>（接近但未饱和）</td>
+          <td>效率最高，输出功率最大（最佳工作点）</td>
+          <td>尖顶余弦脉冲（顶部略平）</td>
+        </tr>
+        <tr>
+          <td><strong>过压状态</strong></td>
+          <td>V<sub>cm</sub> 很大（负载大）</td>
+          <td>部分时间进入饱和区；输出功率不再增大，效率下降</td>
+          <td><strong>凹顶</strong>脉冲（波形失真）</td>
+        </tr>
+      </table>
+
+      <div class="box box-red">
+        <strong>判断口诀</strong>（负载 R<sub>p</sub> 增大时）：欠压 → 临界 → 过压<br>
+        <strong>V<sub>cm</sub> 增大 → 向过压方向移动</strong>（负载越大，输出电压越大）<br>
+        工程上功放通常设计工作在<strong>临界状态附近</strong>，兼顾效率和功率。
+      </div>
+
+      <div class="box box-yellow">
+        <strong>调整参数对工作状态的影响（常考分析题）</strong><br>
+        • 增大 R<sub>p</sub>（负载增大）：欠压→临界→过压，P₁先增后降，η先增后降<br>
+        • 增大 V<sub>CC</sub>（提高电源）：过压→临界→欠压方向移动<br>
+        • 增大 V<sub>im</sub>（增大输入）：欠压→临界→过压<br>
+        • 增大 V<sub>BB</sub>（减小反偏/加正偏）：θ增大，向甲类靠近
+      </div>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 2.3 实用电路 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🔌</span>2.3 实用高频功率放大电路</div>
+      <ul>
+        <li><strong>基极调幅电路</strong>：改变基极偏压 V<sub>BB</sub> 来调幅，工作在欠压状态（线性调幅区），用于中小功率</li>
+        <li><strong>集电极调幅电路</strong>：改变集电极电源 V<sub>CC</sub> 来调幅，工作在过压状态，效率高，用于大功率发射机</li>
+        <li><strong>输入/输出匹配网络</strong>：L型、π型、T型网络，实现阻抗变换以达到最大功率传输</li>
+      </ul>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 2.4 集成功放 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">📦</span>2.4 集成高频功率放大电路简介</div>
+      <p>集成高频功放（如 RF Power Module）将偏置、匹配网络、过温保护集成在一个封装中，外围只需少量元件。典型应用：手机PA（功率放大器模块）、WiFi发射前端。</p>
+      <p>关注参数：<strong>P<sub>1dB</sub>（1dB压缩点）</strong>——输入功率增大到该点时，增益比线性值下降1dB，代表非线性失真开始明显。</p>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 2.5 宽带功放 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">📶</span>2.5 宽带高频功率放大器与功率合成</div>
+      <p>单管功放功率有限。用<strong>功率合成</strong>技术将多个放大器的输出合并：</p>
+      <ul>
+        <li><strong>Wilkinson功率分配/合并器</strong>：等分功率，各端口匹配，隔离度好，最常用</li>
+        <li><strong>混合网络（90°/180°耦合器）</strong>：两路信号相位正交或反相合并</li>
+        <li>宽带功放用传输线变压器代替谐振回路，放弃高效率换取宽频带（f<sub>H</sub>/f<sub>L</sub> 可达10:1以上）</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════ CH3 ══════════════════ -->
+<div class="chapter" id="ch3">
+  <div class="ch-header">
+    <div class="ch-num n3">3</div>
+    <div class="ch-meta">
+      <h2>第三章 · 正弦波振荡器</h2>
+      <p>起振/平衡/稳定 · 三端式电路 · 晶振 · 压控振荡器</p>
+    </div>
+  </div>
+  <div class="ch-body">
+
+    <div class="subsec-list">
+      <span class="subsec-tag">3.1 反馈型振荡原理</span>
+      <span class="subsec-tag">3.2 LC振荡电路</span>
+      <span class="subsec-tag">3.3 晶体振荡器</span>
+      <span class="subsec-tag">3.4 集成振荡器</span>
+      <span class="subsec-tag">3.5 压控振荡器(VCO)</span>
+      <span class="subsec-tag">3.6 RC振荡器</span>
+      <span class="subsec-tag">3.7 负阻振荡器</span>
+      <span class="subsec-tag">3.8 振荡器现象</span>
+    </div>
+
+    <div class="key-points">
+      <h4>🎯 本章提纲重点圈画</h4>
+      <div class="kp-list">
+        <span class="kp-tag red">起振/平衡/稳定三个条件</span>
+        <span class="kp-tag red">三端式电路的"射同余异"判则</span>
+        <span class="kp-tag red">Colpitts / Hartley 振荡器</span>
+        <span class="kp-tag red">晶体振荡器的两种接法</span>
+        <span class="kp-tag">改进型Clapp振荡器</span>
+        <span class="kp-tag">相位噪声定性分析</span>
+        <span class="kp-tag purple">VCO的调频原理</span>
+      </div>
+    </div>
+
+    <!-- 3.1 反馈型振荡原理 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🔄</span>3.1 反馈型自激振荡器的工作原理</div>
+
+      <div class="box box-blue">
+        <strong>振荡器的本质</strong>：放大器 + 正反馈。输出信号的一部分经反馈网络送回输入，如果反馈信号正好等于输入信号（幅度和相位都合适），那么可以撤去外部输入，系统自己维持振荡。
+      </div>
+
+      <h3>振荡的三个条件 <span class="must">⭐必考</span></h3>
+      <div class="box box-red">
+        <strong>① 起振条件（振荡能建立起来）</strong>：<br>
+        环路增益 |AF| &gt; 1，环路相移 φ = 0°（或360°的整数倍）<br>
+        → 初始噪声被不断放大，振荡从无到有建立<br><br>
+        <strong>② 平衡条件（振荡稳定在某个幅度）</strong>：<br>
+        |AF| = 1，φ = 0°<br>
+        → 非线性限幅使增益自动从 &gt;1 降到 =1（软限幅：增益随幅度增大而下降）<br><br>
+        <strong>③ 稳定条件（受到扰动后能恢复）</strong>：<br>
+        幅度稳定：幅度增大时 |AF| 减小（负反馈稳幅）<br>
+        相位稳定：频率偏移时，相位误差能把频率拉回（谐振回路的相频特性）
+      </div>
+
+      <div class="box box-yellow">
+        <strong>直觉理解</strong>：麦克风靠近音箱时的啸叫就是一种自激振荡。振荡器就是"故意设计的啸叫"，通过精密控制反馈条件，让它只在一个特定频率上持续、稳定地振荡。
+      </div>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 3.2 LC振荡器 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🌀</span>3.2 LC正弦波振荡电路</div>
+
+      <h3>三端式振荡器的判断准则（"射同余异"）<span class="must">⭐必考</span></h3>
+      <p>三端式振荡器是最常见的LC振荡电路结构，三极管的三个极各接一个阻抗元件（L或C），构成闭合回路。</p>
+      <div class="box box-blue">
+        <strong>相位条件——射同余异判则（适用于共射组态）</strong><br>
+        发射极两侧的元件（基-射和集-射之间的元件）性质<strong>相同</strong>（同为感性或同为容性）<br>
+        基极与集电极之间的元件性质<strong>相异</strong>（感性或容性与前者相反）<br><br>
+        <strong>等价说法</strong>：满足正反馈相位条件（X<sub>be</sub>·X<sub>ce</sub> &gt; 0，X<sub>bc</sub> 与它们异号）
+      </div>
+
+      <table class="compare">
+        <tr>
+          <th>振荡器类型</th><th>发射极两侧</th><th>BC之间</th><th>特点</th>
+        </tr>
+        <tr>
+          <td><strong>Hartley（哈特莱）</strong></td>
+          <td>均为电感（带中心抽头的线圈）</td>
+          <td>电容</td>
+          <td>易调频（用可变电容），低频特性好</td>
+        </tr>
+        <tr>
+          <td><strong>Colpitts（科皮兹）</strong></td>
+          <td>均为电容（两个电容分压）</td>
+          <td>电感</td>
+          <td>高频稳定性好，最常用</td>
+        </tr>
+        <tr>
+          <td><strong>Clapp（改进型）</strong></td>
+          <td>两电容+串联小电容</td>
+          <td>电感+串电容</td>
+          <td>频率稳定性优于Colpitts</td>
+        </tr>
+      </table>
+
+      <div class="formula">
+        <div class="formula-label">Colpitts振荡频率（近似）</div>
+        f₀ ≈ 1/(2π√(LC<sub>eq</sub>)) &nbsp;&nbsp; C<sub>eq</sub> = C₁C₂/(C₁+C₂)（两电容串联等效）
+      </div>
+      <div class="formula">
+        <div class="formula-label">Colpitts起振条件（反馈系数）</div>
+        F = C₁/C₂，起振要求 g<sub>m</sub>·R<sub>p</sub> &gt; C₂/C₁ &nbsp; （增益要大于反馈比的倒数）
+      </div>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 3.3 晶振 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">💎</span>3.3 晶体振荡器 <span class="must">⭐重点</span></div>
+
+      <p>石英晶体的压电效应使其具有极其精密的谐振特性，Q值可高达10⁵以上（普通LC谐振Q值通常只有数十到数百），频率稳定度 Δf/f 可达10⁻⁶乃至10⁻¹⁰级别。</p>
+
+      <h3>晶体的等效电路与阻抗特性</h3>
+      <p>等效电路：串联LC₁R₁（机械振动等效）并联并联电容C₀（电极电容）</p>
+      <ul>
+        <li><strong>串联谐振频率 f<sub>s</sub></strong>：晶体阻抗最小（纯阻性）</li>
+        <li><strong>并联谐振频率 f<sub>p</sub></strong>：晶体阻抗最大（f<sub>p</sub> 略高于 f<sub>s</sub>）</li>
+        <li>在 f<sub>s</sub> &lt; f &lt; f<sub>p</sub> 极窄范围内，晶体等效为<strong>纯感性</strong>（可替代LC中的电感）</li>
+      </ul>
+
+      <h3>两种接法</h3>
+      <table class="compare">
+        <tr><th>接法</th><th>工作频率</th><th>原理</th><th>优点</th></tr>
+        <tr>
+          <td><strong>串联型（Pierce串联型）</strong></td>
+          <td>f = f<sub>s</sub></td>
+          <td>晶体串联在反馈支路中，在 f<sub>s</sub> 处阻抗最小，正反馈最强</td>
+          <td>频率最稳定</td>
+        </tr>
+        <tr>
+          <td><strong>并联型（Pierce并联型）</strong></td>
+          <td>f<sub>s</sub> &lt; f &lt; f<sub>p</sub></td>
+          <td>晶体当感性元件使用，取代 Colpitts 中的电感</td>
+          <td>电路简单，应用最广</td>
+        </tr>
+      </table>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 3.4 集成振荡器 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">📦</span>3.4 集成电路振荡器</div>
+      <p>集成振荡器将差分放大器与外部谐振元件（LC或晶振）结合。典型芯片如 MC1648（压控振荡器），外接变容二极管实现频率调谐。了解差分振荡器的基本结构即可。</p>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 3.5 VCO -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🎚️</span>3.5 压控振荡器（VCO）</div>
+
+      <div class="box box-blue">
+        <strong>定义</strong>：振荡频率由控制电压决定的振荡器。控制电压 V<sub>c</sub> 改变 → 变容二极管结电容改变 → LC谐振频率改变。
+      </div>
+      <div class="formula">
+        <div class="formula-label">VCO调频灵敏度（增益）</div>
+        K<sub>VCO</sub> = Δω/ΔV<sub>c</sub> （单位：rad/s/V）
+      </div>
+      <p>VCO 是锁相环（PLL，第7章）的核心组件，频率合成、FM调制都依赖它。</p>
+
+      <h3>变容二极管的工作原理</h3>
+      <p>反偏 PN 结的结电容随反偏电压变化：V<sub>R</sub>↑ → 耗尽层变宽 → C<sub>j</sub>↓，且 C<sub>j</sub> ∝ 1/√(V<sub>R</sub>+V<sub>bi</sub>)（突变结）。</p>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 3.6 RC振荡器 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🔁</span>3.6 RC振荡器</div>
+      <p>低频段（&lt;1MHz）LC振荡器元件体积大，改用RC相移网络或文氏桥提供相移。</p>
+      <ul>
+        <li><strong>RC移相振荡器</strong>：三节RC网络各提供60°相移，共180°，加上放大器的180°，总相移360°（正反馈）。f₀ = 1/(2π√6·RC)，起振要求 |A| ≥ 29</li>
+        <li><strong>文氏桥（Wien桥）振荡器</strong>：运放正端接RC串并联网络（在 f₀ = 1/2πRC 处相移为0），负端接电阻分压负反馈稳幅。频率最稳定，音频信号发生器常用。</li>
+      </ul>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 3.7 负阻振荡器 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">⚡</span>3.7 负阻振荡器</div>
+      <p>某些器件（如隧道二极管、Gunn二极管）在特定工作点上 dV/dI &lt; 0，表现出"负阻"特性。负阻能补偿回路中的正阻损耗，维持振荡。主要用于微波频段（数GHz以上），了解概念即可。</p>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 3.8 振荡器现象 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🔍</span>3.8 振荡器中的现象</div>
+      <ul>
+        <li><strong>频率拖拽</strong>：振荡器靠近另一个相近频率的振荡源时，两者频率互相"吸引"趋同</li>
+        <li><strong>相位噪声</strong>：振荡器实际输出频率不是单一谱线，而是在中心频率附近有展宽（相位随机抖动）。用 L(Δf) 表征，单位 dBc/Hz。Leeson公式描述其与Q值、功率的关系：<strong>Q越高、功率越大，相位噪声越低</strong>。</li>
+        <li><strong>寄生振荡</strong>：电路中存在非预期的谐振回路，在意料之外的频率上起振</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════ CH4 ══════════════════ -->
+<div class="chapter" id="ch4">
+  <div class="ch-header">
+    <div class="ch-num n4">4</div>
+    <div class="ch-meta">
+      <h2>第四章 · 频率变换电路基础</h2>
+      <p>非线性元件 · 模拟乘法器 · 频谱搬移</p>
+    </div>
+  </div>
+  <div class="ch-body">
+
+    <div class="subsec-list">
+      <span class="subsec-tag">4.1 非线性元件特性</span>
+      <span class="subsec-tag">4.2 模拟相乘器</span>
+      <span class="subsec-tag">4.3 单片集成乘法器</span>
+    </div>
+
+    <div class="key-points">
+      <h4>🎯 本章提纲重点圈画</h4>
+      <div class="kp-list">
+        <span class="kp-tag red">非线性分析：幂级数法</span>
+        <span class="kp-tag red">频率变换产物 mf₁±nf₂</span>
+        <span class="kp-tag red">模拟乘法器实现调幅/混频</span>
+        <span class="kp-tag">平衡调制器（平衡混频器）</span>
+        <span class="kp-tag purple">MC1496典型应用</span>
+      </div>
+    </div>
+
+    <!-- 4.1 非线性元件 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">📈</span>4.1 非线性元件的特性描述</div>
+
+      <div class="box box-blue">
+        <strong>为什么需要非线性器件？</strong><br>
+        线性电路只能改变幅度和相位，无法改变频率。<strong>频率变换</strong>（调制、解调、混频）本质上是把一个频率变成另一个频率，这必须依靠非线性器件（二极管、晶体管偏置在非线性区）来实现。
+      </div>
+
+      <h3>幂级数分析法（小信号非线性）</h3>
+      <p>当输入信号幅度较小时，非线性器件的电流-电压关系可以用幂级数近似：</p>
+      <div class="formula">
+        i = a₀ + a₁v + a₂v² + a₃v³ + …<br>
+        （a₀直流，a₁线性，a₂产生二次项，a₃产生三次项…）
+      </div>
+      <p>设输入为两个频率之和：v = V₁cos(ω₁t) + V₂cos(ω₂t)</p>
+      <p>代入展开，得到的频率分量：</p>
+      <table class="compare">
+        <tr><th>项次</th><th>产生的频率</th><th>用途</th></tr>
+        <tr><td>a₁项（线性）</td><td>ω₁, ω₂</td><td>直接放大</td></tr>
+        <tr><td>a₂项（平方）</td><td>0, 2ω₁, 2ω₂, ω₁±ω₂</td><td><strong>混频！</strong>（ω₁-ω₂ = 中频）</td></tr>
+        <tr><td>a₃项（立方）</td><td>ω₁, ω₂, 3ω₁, 3ω₂, 2ω₁±ω₂, ω₁±2ω₂</td><td>三阶互调失真（最危险）</td></tr>
+      </table>
+
+      <div class="box box-yellow">
+        <strong>三阶互调（IMD3）</strong>：a₃项产生的 2ω₁-ω₂ 和 2ω₂-ω₁ 频率成分非常接近原信号，无法用滤波器滤除，是限制放大器线性度的主要因素。用 <strong>IIP3（三阶截断点）</strong> 衡量。
+      </div>
+
+      <h3>折线分析法（大信号非线性）</h3>
+      <p>当输入信号幅度较大时，用折线近似描述（类似第2章功放分析）。适用于混频器、调制器的大信号分析。</p>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 4.2 模拟乘法器 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">✖️</span>4.2 模拟相乘器及基本单元电路</div>
+
+      <div class="box box-blue">
+        <strong>模拟乘法器</strong>实现 v<sub>out</sub> = K · v₁ · v₂，是<strong>频谱搬移</strong>的核心工具。
+      </div>
+
+      <p>设 v₁ = V₁cosω₁t（信息信号），v₂ = V₂cosω₂t（载波）：</p>
+      <div class="formula">
+        v<sub>out</sub> = KV₁V₂cosω₁t·cosω₂t = (KV₁V₂/2)[cos(ω₁+ω₂)t + cos(ω₁-ω₂)t]
+      </div>
+      <p>输出只有 (ω₁+ω₂) 和 (ω₁-ω₂) 两个频率分量，无原始频率分量——这就是<strong>双边带抑制载波（DSB-SC）调幅</strong>！</p>
+
+      <h3>平衡调制器（差分对乘法器）</h3>
+      <p>用两个特性对称的晶体管或二极管构成差分对，利用对称性抵消直流和偶次谐波，输出只保留乘积项（差分混频）。</p>
+
+      <h3>环形（双平衡）调制器</h3>
+      <p>四个二极管构成环形，对称性更好，同时抑制两个输入频率及其谐波，是最常用的混频结构之一。</p>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 4.3 集成乘法器 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🔌</span>4.3 单片集成模拟乘法器</div>
+      <p><strong>MC1496</strong> 是经典的集成平衡调制/解调芯片，内部是吉尔伯特单元（Gilbert cell）差分对结构。</p>
+      <ul>
+        <li>典型应用：AM调幅（加直流偏置）、DSB调制（不加直流）、同步检波、混频</li>
+        <li>工作频率可达100MHz以上</li>
+        <li>需外接增益调整电阻和负载</li>
+      </ul>
+      <div class="box box-green">
+        <strong>吉尔伯特单元（Gilbert Cell）</strong>是模拟乘法器的理论基础，也是现代RF集成电路（混频器、调制器）的核心单元。理解其工作原理对后续设计课程非常有用。
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════ CH5 ══════════════════ -->
+<div class="chapter" id="ch5">
+  <div class="ch-header">
+    <div class="ch-num n5">5</div>
+    <div class="ch-meta">
+      <h2>第五章 · 振幅调制、解调及混频</h2>
+      <p>AM/DSB/SSB · 包络检波 · 同步检波 · 混频器 · 发射/接收机</p>
+    </div>
+  </div>
+  <div class="ch-body">
+
+    <div class="subsec-list">
+      <span class="subsec-tag">5.1 调幅原理与特性</span>
+      <span class="subsec-tag">5.2 调幅电路</span>
+      <span class="subsec-tag">5.3 解调电路</span>
+      <span class="subsec-tag">5.4 混频器</span>
+      <span class="subsec-tag">5.5 AM发射/接收机</span>
+    </div>
+
+    <div class="key-points">
+      <h4>🎯 本章提纲重点圈画</h4>
+      <div class="kp-list">
+        <span class="kp-tag red">AM/DSB/SSB频谱和功率关系</span>
+        <span class="kp-tag red">调幅系数 ma 定义及范围</span>
+        <span class="kp-tag red">包络检波的两种失真条件</span>
+        <span class="kp-tag red">混频器：中频 fIF = fRF - fLO</span>
+        <span class="kp-tag">镜像干扰及抑制</span>
+        <span class="kp-tag">超外差接收机结构</span>
+        <span class="kp-tag purple">SSB信号的产生（滤波法/移相法）</span>
+      </div>
+    </div>
+
+    <!-- 5.1 调幅原理 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">📻</span>5.1 振幅调制原理及特性</div>
+
+      <h3>三种调幅信号比较 <span class="must">⭐必考</span></h3>
+      <table class="compare">
+        <tr>
+          <th>类型</th><th>时域表达式</th><th>频谱</th><th>带宽</th><th>功率效率</th>
+        </tr>
+        <tr>
+          <td><strong>标准AM</strong></td>
+          <td>v<sub>AM</sub> = V<sub>c</sub>(1+m<sub>a</sub>cosΩt)cosω<sub>c</sub>t</td>
+          <td>载波 ± 上下边带</td>
+          <td>2W（W=调制带宽）</td>
+          <td>低（载波不携带信息）</td>
+        </tr>
+        <tr>
+          <td><strong>DSB-SC</strong></td>
+          <td>v<sub>DSB</sub> = V<sub>c</sub>m<sub>a</sub>cosΩt·cosω<sub>c</sub>t</td>
+          <td>只有上下边带，无载波</td>
+          <td>2W</td>
+          <td>高（100%有用）</td>
+        </tr>
+        <tr>
+          <td><strong>SSB</strong></td>
+          <td>只保留单个边带</td>
+          <td>只有上边带或下边带</td>
+          <td>W</td>
+          <td>最高，带宽最窄</td>
+        </tr>
+      </table>
+
+      <div class="formula">
+        <div class="formula-label">调幅系数（调幅指数）</div>
+        m<sub>a</sub> = ΔV<sub>m</sub>/V<sub>c</sub> = (V<sub>max</sub>-V<sub>min</sub>)/(V<sub>max</sub>+V<sub>min</sub>) &nbsp; 0 ≤ m<sub>a</sub> ≤ 1
+      </div>
+      <div class="box box-red">
+        <strong>若 m<sub>a</sub> &gt; 1：过调制！</strong>信号包络会出现负值，产生严重失真，AM广播中绝对禁止。
+      </div>
+
+      <h3>标准AM波的功率关系 <span class="must">⭐计算题常考</span></h3>
+      <div class="formula">
+        总功率 P<sub>T</sub> = P<sub>c</sub>(1 + m<sub>a</sub>²/2)<br>
+        载波功率 P<sub>c</sub> = V<sub>c</sub>²/(2R)<br>
+        上边带功率 = 下边带功率 = P<sub>c</sub>·m<sub>a</sub>²/4<br>
+        有用信号功率（双边带）= P<sub>c</sub>·m<sub>a</sub>²/2
+      </div>
+      <div class="box box-yellow">
+        <strong>关键结论</strong>：当 m<sub>a</sub>=1（满调幅）时，载波占总功率的 2/3，边带只占 1/3！这说明标准AM的功率效率极低，发射机大部分功率被"浪费"在不含信息的载波上。DSB/SSB因此在功率效率上有绝对优势。
+      </div>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 5.2 调幅电路 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🔧</span>5.2 振幅调制电路</div>
+      <ul>
+        <li><strong>高电平调幅</strong>（集电极调幅）：调制信号直接改变功放的 V<sub>CC</sub>，功放工作在过压区，效率高，用于大功率发射机末级。</li>
+        <li><strong>低电平调幅</strong>：在前级用模拟乘法器（如MC1496）实现调幅，功率小，然后再用线性放大器放大。</li>
+        <li><strong>SSB信号产生</strong>：<br>
+          &nbsp;&nbsp;— 滤波法：先产生DSB，再用很陡峭的带通滤波器滤除一个边带（需要晶体滤波器）<br>
+          &nbsp;&nbsp;— 移相法：利用90°相移网络，理论上完全抑制另一个边带（实际实现困难）</li>
+      </ul>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 5.3 解调 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">📡</span>5.3 调幅信号的解调 <span class="must">⭐重点</span></div>
+
+      <h3>包络检波</h3>
+      <p>最简单的AM解调方式。二极管半波整流 + RC低通滤波，跟随 AM 信号的包络。</p>
+      <div class="box box-red">
+        <strong>两种失真条件（必考！）</strong><br><br>
+        <strong>① 惰性失真（对角切割失真）</strong>：<br>
+        条件：RC 时间常数太大，电容放电太慢，包络下降时 RC 来不及跟上<br>
+        临界条件：RC ≤ √(1-m<sub>a</sub>²) / (Ω·m<sub>a</sub>)（Ω为调制频率）<br>
+        直觉：RC 越大，滤波越好，但对快速包络变化跟不上。需要在滤波和跟踪速度间折中。<br><br>
+        <strong>② 负峰切割失真</strong>：<br>
+        条件：检波器负载 R<sub>L</sub> 过小（输出级输入阻抗加上检波电阻并联值太小），导致包络的负半周被"切掉"<br>
+        临界条件：R<sub>L</sub> ≥ √(1-m<sub>a</sub>²) / (ω<sub>c</sub>·C)&nbsp;（即要求下一级不能是低阻抗）<br>
+        直觉：检波后输出经耦合电容接下一级，如果下一级输入阻抗太低，调幅信号的"负半包络"被地短路。
+      </div>
+      <div class="box box-yellow">
+        <strong>避免失真的口诀</strong>：<br>
+        "RC太大怕偷懒（惰性失真）；负载太小怕切削（负峰切割）"
+      </div>
+
+      <h3>同步检波（相干解调）</h3>
+      <p>将接收信号与本地恢复的同频同相载波相乘，再低通滤波。</p>
+      <ul>
+        <li>优点：能解调 DSB-SC 和 SSB（包络检波无法解调这两种）</li>
+        <li>缺点：需要本地载波恢复，电路复杂</li>
+        <li>实质就是一个乘法器 + 低通滤波器：输出正比于原始调制信号</li>
+      </ul>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 5.4 混频器 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🔀</span>5.4 混频器原理及电路 <span class="must">⭐重点</span></div>
+
+      <div class="box box-blue">
+        <strong>混频的作用</strong>：把射频信号（RF，来自天线）变换到固定的中频（IF），以便后续用固定中频放大器进行高增益、高选择性放大。<br>
+        f<sub>IF</sub> = f<sub>RF</sub> - f<sub>LO</sub> = f<sub>LO</sub> - f<sub>RF</sub>（取两者差值，始终为正）
+      </div>
+
+      <h3>关键问题：镜像干扰 <span class="must">⭐必考</span></h3>
+      <div class="formula">
+        本振频率 f<sub>LO</sub> = f<sub>RF</sub> + f<sub>IF</sub>（上变频本振）<br>
+        镜像频率 f<sub>image</sub> = f<sub>RF</sub> + 2·f<sub>IF</sub>
+      </div>
+      <div class="box box-red">
+        <strong>镜像干扰</strong>：镜像频率处的干扰信号与本振混频后，同样得到 f<sub>IF</sub>，与有用信号叠加，无法区分！<br>
+        <strong>解决方法</strong>：在混频器前加高Q值的射频带通滤波器（预选滤波器），衰减镜像频率。中频越高，镜像越容易滤除（f<sub>RF</sub> 与 f<sub>image</sub> 相差越大）。
+      </div>
+
+      <h3>混频器指标</h3>
+      <ul>
+        <li><strong>变频增益 G<sub>c</sub></strong>：输出中频信号功率与输入RF信号功率之比（dB）</li>
+        <li><strong>噪声系数 NF</strong>：混频过程引入的噪声</li>
+        <li><strong>动态范围</strong>：可正常工作的输入信号功率范围（由 P<sub>1dB</sub> 和灵敏度界定）</li>
+      </ul>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 5.5 发射/接收机 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">📡</span>5.5 AM发射机与超外差接收机</div>
+
+      <h3>超外差接收机结构（现代接收机标准架构）</h3>
+      <div class="box box-blue">
+        天线 → 射频放大器（LNA）→ 混频器 → 中频放大器（IF Amp）→ 包络/同步检波 → 音频输出<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↑<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;本振（VCO）
+      </div>
+      <p>超外差的优势：高增益、高选择性全部集中在固定中频，比直接放大射频信号容易得多；调谐只需改变本振频率。AM广播中频：455kHz；FM中频：10.7MHz。</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════ CH6 ══════════════════ -->
+<div class="chapter" id="ch6">
+  <div class="ch-header">
+    <div class="ch-num n6">6</div>
+    <div class="ch-meta">
+      <h2>第六章 · 角度调制与解调</h2>
+      <p>FM/PM · 调频指数 · Carson带宽 · 鉴频 · 抗噪性</p>
+    </div>
+  </div>
+  <div class="ch-body">
+
+    <div class="subsec-list">
+      <span class="subsec-tag">6.1 调角信号分析</span>
+      <span class="subsec-tag">6.2 调频电路</span>
+      <span class="subsec-tag">6.3 解调原理与电路</span>
+      <span class="subsec-tag">6.4 抗干扰性</span>
+      <span class="subsec-tag">6.5 FM收发信机</span>
+    </div>
+
+    <div class="key-points">
+      <h4>🎯 本章提纲重点圈画</h4>
+      <div class="kp-list">
+        <span class="kp-tag red">FM/PM的区别与联系</span>
+        <span class="kp-tag red">调频指数 mf = Δf/F</span>
+        <span class="kp-tag red">Carson带宽公式</span>
+        <span class="kp-tag red">FM比AM抗噪性好的定性分析</span>
+        <span class="kp-tag">斜率鉴频·相位鉴频·比例鉴频</span>
+        <span class="kp-tag purple">预加重/去加重</span>
+      </div>
+    </div>
+
+    <!-- 6.1 调角信号 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">〰️</span>6.1 调角信号的分析</div>
+
+      <div class="box box-blue">
+        <strong>调角的核心思想</strong>：振幅不变，改变信号的<strong>相位（或频率）</strong>来携带信息。因为干扰主要表现为幅度噪声，角度调制对幅度噪声天然免疫（限幅器可以削去幅度变化）。
+      </div>
+
+      <table class="compare">
+        <tr><th>参数</th><th>调频（FM）</th><th>调相（PM）</th></tr>
+        <tr>
+          <td>瞬时频率偏移</td>
+          <td>Δω(t) = k<sub>f</sub>·v<sub>m</sub>(t) <strong>（正比于调制电压本身）</strong></td>
+          <td>Δω(t) = k<sub>p</sub>·dv<sub>m</sub>/dt（正比于调制电压导数）</td>
+        </tr>
+        <tr>
+          <td>瞬时相位偏移</td>
+          <td>Δφ(t) = k<sub>f</sub>∫v<sub>m</sub>dt</td>
+          <td>Δφ(t) = k<sub>p</sub>·v<sub>m</sub>(t)</td>
+        </tr>
+        <tr>
+          <td>调制指数</td>
+          <td>m<sub>f</sub> = Δf<sub>max</sub>/F（与调制频率有关）</td>
+          <td>m<sub>p</sub> = Δφ<sub>max</sub>（与调制频率无关）</td>
+        </tr>
+      </table>
+
+      <div class="formula">
+        <div class="formula-label">单音FM信号（v<sub>m</sub>=V<sub>m</sub>cosΩt）的时域表达式</div>
+        v<sub>FM</sub>(t) = V<sub>c</sub>cos[ω<sub>c</sub>t + m<sub>f</sub>sin(Ωt)]<br>
+        （注意：是 sin 不是 cos，因为频偏积分了）
+      </div>
+
+      <h3>FM信号的频谱与带宽 <span class="must">⭐必考</span></h3>
+      <p>FM信号的频谱用贝塞尔函数展开，理论上有无限多个边频分量，但能量主要集中在有限带宽内。</p>
+      <div class="formula">
+        <div class="formula-label">Carson带宽（工程经验公式）</div>
+        B<sub>FM</sub> = 2(Δf + F) = 2F(m<sub>f</sub> + 1) &nbsp;&nbsp; （Δf=最大频偏，F=调制带宽）
+      </div>
+      <div class="box box-yellow">
+        <strong>与AM比较</strong>：AM带宽 = 2F，FM带宽 = 2(Δf+F)。宽带FM（m<sub>f</sub>≫1）的带宽远大于AM，这正是FM用更大带宽换取更好抗噪性的基本机制（带宽换SNR）。
+      </div>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 6.2 调频电路 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🎚️</span>6.2 调频电路</div>
+      <ul>
+        <li><strong>直接调频</strong>：用VCO直接调制，调制信号改变变容二极管电容 → 振荡频率改变。优点：调频灵敏度高，频偏大。缺点：载频稳定度不如晶体振荡。</li>
+        <li><strong>间接调频（Armstrong法）</strong>：先对载波调相，再通过鉴频-比较-反馈循环，实际实现调频。复杂但载频稳定（可用AFC稳频）。</li>
+      </ul>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 6.3 解调 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🔊</span>6.3 调频波的解调（鉴频）<span class="must">⭐重点</span></div>
+
+      <p>鉴频器的作用：把频率变化转变为幅度变化（电压输出正比于瞬时频率偏移）。</p>
+
+      <h3>斜率鉴频</h3>
+      <p>利用失谐谐振回路的幅频特性（线性段）：频率增大 → 阻抗改变 → 输出幅度改变。简单但线性度差，实用性低。</p>
+
+      <h3>相位鉴频器（Foster-Seeley）</h3>
+      <p>利用谐振回路在谐振点附近的相频特性（谐振时相移90°，偏离谐振时相移变化），将频偏转化为相位差，再用鉴相电路转换为电压。线性度好，是中档FM接收机的标准方案。</p>
+
+      <h3>比例鉴频器</h3>
+      <p>在Foster-Seeley基础上增加限幅功能（一只二极管反接），对AM干扰有一定抑制。性能稍逊于相位鉴频，但不需要独立限幅器，成本低，老式FM收音机常用。</p>
+
+      <h3>锁相鉴频</h3>
+      <p>用PLL跟踪输入频率，VCO的控制电压就是解调输出。抗噪性最好，现代集成FM接收机常用。</p>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 6.4 抗噪性 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🛡️</span>6.4 调频制的抗干扰性 <span class="must">⭐重点</span></div>
+
+      <div class="box box-green">
+        <strong>FM比AM抗干扰性更好的物理机制</strong><br>
+        ① AM信号的信息在幅度上，噪声（也是幅度起伏）直接叠加到信号上，无法区分<br>
+        ② FM信号的信息在频率/相位上，幅度噪声可以被限幅器削除（先限幅再解调）<br>
+        ③ 调频指数 m<sub>f</sub> 越大，解调后信噪比提升越明显（SNR增益 ∝ m<sub>f</sub>²）<br>
+        → 代价：占用带宽更大（B = 2F(m<sub>f</sub>+1)）
+      </div>
+
+      <h3>门限效应</h3>
+      <p>当输入SNR降低到某个门限值以下时，FM的抗噪性能会急剧恶化，甚至比AM还差。这是FM的致命弱点，卫星/深空通信中需要特殊处理。</p>
+
+      <h3>预加重/去加重（Pre/De-emphasis）</h3>
+      <p>FM广播中高频调制分量（如声音高频）产生的频偏较小，被噪声淹没。发射端对高频信号预先提升幅度（预加重，高通特性），接收端解调后再压制（去加重，低通特性），等效提高了高频信号的SNR。</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════ CH7 ══════════════════ -->
+<div class="chapter" id="ch7">
+  <div class="ch-header">
+    <div class="ch-num n7">7</div>
+    <div class="ch-meta">
+      <h2>第七章 · 反馈控制电路</h2>
+      <p>AGC · AFC · 锁相环路 · 单片集成PLL</p>
+    </div>
+  </div>
+  <div class="ch-body">
+
+    <div class="subsec-list">
+      <span class="subsec-tag">7.1 基本原理</span>
+      <span class="subsec-tag">7.2 AGC 自动增益控制</span>
+      <span class="subsec-tag">7.3 AFC 自动频率控制</span>
+      <span class="subsec-tag">7.4 锁相环路（PLL）</span>
+      <span class="subsec-tag">7.5 单片集成PLL</span>
+    </div>
+
+    <div class="key-points">
+      <h4>🎯 本章提纲重点圈画</h4>
+      <div class="kp-list">
+        <span class="kp-tag red">PLL的三个组成部分</span>
+        <span class="kp-tag red">捕获范围与跟踪范围的区别</span>
+        <span class="kp-tag red">PLL锁相原理（相位误差负反馈）</span>
+        <span class="kp-tag">AGC的作用和控制时间常数</span>
+        <span class="kp-tag">AFC频率牵引原理</span>
+        <span class="kp-tag purple">PLL频率合成</span>
+      </div>
+    </div>
+
+    <!-- 7.1 基本原理 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🔄</span>7.1 基本原理与分析方法</div>
+      <div class="box box-blue">
+        <strong>反馈控制的核心思想</strong>：检测输出量（幅度/频率/相位）与期望值的偏差，产生一个误差信号，反馈回去修正控制量，使偏差趋于零。这是负反馈控制系统的通用模型（本章是其在无线电路中的具体应用）。
+      </div>
+      <p>反馈控制系统的三要素：<strong>检测（鉴别器）</strong> + <strong>低通滤波（积分）</strong> + <strong>执行（控制对象）</strong></p>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 7.2 AGC -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">📊</span>7.2 自动增益控制（AGC）</div>
+      <p>接收天线信号的强度变化极大（从几μV到几百mV），AGC维持中频/音频输出幅度基本恒定。</p>
+      <ul>
+        <li><strong>原理</strong>：检波器输出直流分量（正比于信号幅度）→ 经低通滤波 → 控制RF/IF放大器的偏置（改变晶体管工作点，从而改变增益）</li>
+        <li><strong>延迟AGC</strong>：只在输入信号超过某个门限时才启动控制，避免在微弱信号时降低增益</li>
+        <li><strong>AGC时间常数</strong>：对AM信号要注意AGC响应速度不能太快（不然会把调幅包络本身当误差消除掉），需要 τ<sub>AGC</sub> ≫ 1/F（调制频率倒数）</li>
+      </ul>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 7.3 AFC -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🎯</span>7.3 自动频率控制（AFC）</div>
+      <p>本振频率漂移会导致混频后中频偏离，AFC自动校正本振频率。</p>
+      <ul>
+        <li><strong>原理</strong>：鉴频器检测中频偏离额定值的频率误差 → 低通滤波 → 变容二极管控制本振频率（频率牵引）</li>
+        <li><strong>剩余频差</strong>：AFC是比例控制，存在稳态误差（不能完全消除频差）。PLL采用积分控制，可以做到零稳态频差。</li>
+      </ul>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 7.4 PLL -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🔐</span>7.4 锁相环路（PLL）<span class="must">⭐重点</span></div>
+
+      <div class="box box-blue">
+        <strong>PLL的三个核心组件</strong><br>
+        ① <strong>鉴相器（PD）</strong>：比较输入信号与VCO输出的相位差，产生误差电压（正比于相位差）<br>
+        ② <strong>环路滤波器（LF）</strong>：低通滤波，决定PLL的带宽和稳定性（积分补偿）<br>
+        ③ <strong>压控振荡器（VCO）</strong>：根据控制电压调整输出频率
+      </div>
+
+      <div class="formula">
+        <div class="formula-label">PLL工作原理方程（锁定时）</div>
+        PD输出 e(t) = K<sub>d</sub>·Δφ(t)<br>
+        VCO输入 v<sub>c</sub>(t) = LF(s)·e(t)<br>
+        VCO输出频率 Δω = K<sub>VCO</sub>·v<sub>c</sub>(t)<br>
+        → 锁定：Δφ = 常数（相位误差收敛到稳定值）
+      </div>
+
+      <h3>捕获范围与跟踪范围 <span class="must">⭐必考</span></h3>
+      <table class="compare">
+        <tr><th>概念</th><th>定义</th><th>大小关系</th></tr>
+        <tr>
+          <td><strong>捕获范围</strong>（Pull-in Range）</td>
+          <td>PLL从失锁状态重新锁定的最大初始频率误差范围</td>
+          <td rowspan="2">捕获范围 ≤ 跟踪范围</td>
+        </tr>
+        <tr>
+          <td><strong>跟踪范围</strong>（Lock Range）</td>
+          <td>PLL已锁定后，能跟踪输入频率变化的最大范围</td>
+        </tr>
+      </table>
+      <div class="box box_yellow">
+        <strong>直觉理解</strong>：捕获 = 从没有锁到有锁（需要更大的相位误差驱动力）；跟踪 = 已经锁定后维持锁定（相对容易）。所以跟踪范围通常比捕获范围大。
+      </div>
+
+      <h3>PLL的应用</h3>
+      <ul>
+        <li><strong>频率合成</strong>：VCO + 分频器（÷N）构成整数倍频率合成，输出频率 = N·f<sub>ref</sub></li>
+        <li><strong>FM解调</strong>：PLL锁定FM信号，VCO控制电压即为解调输出（品质最好的FM解调方式）</li>
+        <li><strong>载波恢复</strong>：从DSB/PSK信号中恢复同步载波（Costas环）</li>
+        <li><strong>时钟同步</strong>：数字通信中的位同步和帧同步</li>
+      </ul>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 7.5 集成PLL -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">📦</span>7.5 单片集成锁相环电路</div>
+      <p>典型芯片 <strong>CD4046</strong>（CMOS）、<strong>74HC/HCT4046</strong>：内含两种鉴相器（PC1/PC2）和VCO，外接滤波器即可构成完整PLL。PC2（异或型）有更大的锁定范围，PC1（边沿触发）无死区，各有适用场合。</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════ CH8 ══════════════════ -->
+<div class="chapter" id="ch8">
+  <div class="ch-header">
+    <div class="ch-num n8">8</div>
+    <div class="ch-meta">
+      <h2>第八章 · 数字调制与解调</h2>
+      <p>ASK · FSK · PSK · DPSK · 星座图</p>
+    </div>
+  </div>
+  <div class="ch-body">
+
+    <div class="subsec-list">
+      <span class="subsec-tag">8.1 二进制振幅键控(2ASK)</span>
+      <span class="subsec-tag">8.2 二进制频率键控(2FSK)</span>
+      <span class="subsec-tag">8.3 二进制相移键控(2PSK)</span>
+      <span class="subsec-tag">8.4 差分相移键控(2DPSK)</span>
+    </div>
+
+    <div class="key-points">
+      <h4>🎯 本章提纲重点圈画</h4>
+      <div class="kp-list">
+        <span class="kp-tag red">四种调制方式的频谱带宽比较</span>
+        <span class="kp-tag red">PSK 与 DPSK 的区别</span>
+        <span class="kp-tag">相干解调 vs 非相干解调</span>
+        <span class="kp-tag">误码率与 SNR 的关系（定性）</span>
+        <span class="kp-tag purple">星座图的含义</span>
+      </div>
+    </div>
+
+    <!-- 比较表 -->
+    <div class="sec">
+      <div class="sec-title"><span class="icon">📟</span>四种二进制数字调制的系统比较</div>
+
+      <table class="compare">
+        <tr>
+          <th>调制类型</th><th>调制参数</th><th>原理</th><th>带宽</th><th>抗噪性能</th><th>解调</th>
+        </tr>
+        <tr>
+          <td><strong>2ASK（OOK）</strong></td>
+          <td>幅度（0或A）</td>
+          <td>有载波=1，无载波=0</td>
+          <td>≈ 2/T<sub>s</sub></td>
+          <td>最差</td>
+          <td>包络检波（非相干）或相干解调</td>
+        </tr>
+        <tr>
+          <td><strong>2FSK</strong></td>
+          <td>频率（f₁或f₂）</td>
+          <td>比特1用f₁，比特0用f₂发射</td>
+          <td>≈ 2(Δf + 1/T<sub>s</sub>)</td>
+          <td>中等</td>
+          <td>包络检波或过零检测（非相干）；相干解调</td>
+        </tr>
+        <tr>
+          <td><strong>2PSK（BPSK）</strong></td>
+          <td>相位（0°或180°）</td>
+          <td>比特1载波不变，比特0载波反相</td>
+          <td>≈ 2/T<sub>s</sub></td>
+          <td>好（同功率下误码率最低）</td>
+          <td>必须相干解调（需载波恢复）</td>
+        </tr>
+        <tr>
+          <td><strong>2DPSK</strong></td>
+          <td>相位差（0°或180°）</td>
+          <td>用相邻符号的相位差编码（差分编码）</td>
+          <td>≈ 2/T<sub>s</sub></td>
+          <td>略差于2PSK</td>
+          <td>差分相干解调（无需绝对相位参考）</td>
+        </tr>
+      </table>
+
+      <div class="box box-red">
+        <strong>2PSK的"相位模糊"问题</strong>：相干解调需要恢复绝对相位（0°还是180°），但从信号中提取的参考载波存在180°的相位不确定性（平方后无法区分0°/180°），导致解调结果可能整体翻转（0变1，1变0）。这就是著名的<strong>"反相工作"</strong>问题。<br>
+        <strong>解决方案：用2DPSK</strong>——差分编码使解调不依赖绝对相位，只看相邻符号的相位变化。
+      </div>
+
+      <h3>各调制方式对比记忆</h3>
+      <div class="box box-blue">
+        <strong>抗噪性能排序（同等 Eb/N₀）</strong>：2PSK &gt; 2DPSK &gt; 2FSK &gt; 2ASK<br>
+        <strong>带宽效率</strong>：2ASK ≈ 2PSK ≈ 2DPSK（相同码率下带宽相同）；2FSK略宽<br>
+        <strong>实现复杂度</strong>：2ASK最简单，2PSK/2DPSK需要载波恢复<br>
+        <strong>频谱特性</strong>：2PSK/2DPSK无离散谱线（功率全在连续谱），有利于频谱效率
+      </div>
+
+      <h3>星座图（Constellation Diagram）</h3>
+      <p>以同相分量（I）和正交分量（Q）为坐标轴，每个调制符号对应平面上的一个点（信号点）。</p>
+      <ul>
+        <li><strong>2ASK</strong>：两个点在实轴（0和A），一维</li>
+        <li><strong>2PSK（BPSK）</strong>：两个点在实轴（-A和+A）</li>
+        <li><strong>QPSK（四相移键控）</strong>：4个点，分布在单位圆的四个象限（相位0°/90°/180°/270°）</li>
+        <li>点间距越大，抗噪声能力越强（判决误差越小）</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════ CH9 ══════════════════ -->
+<div class="chapter" id="ch9">
+  <div class="ch-header">
+    <div class="ch-num n9">9</div>
+    <div class="ch-meta">
+      <h2>第九章 · 软件无线电基础</h2>
+      <p>SDR概念 · 硬件架构 · ADC位置 · DSP</p>
+    </div>
+  </div>
+  <div class="ch-body">
+
+    <div class="key-points">
+      <h4>🎯 本章提纲重点圈画</h4>
+      <div class="kp-list">
+        <span class="kp-tag">软件无线电的定义与优势</span>
+        <span class="kp-tag">理想SDR与实际SDR的区别</span>
+        <span class="kp-tag">ADC位置对性能的影响</span>
+        <span class="kp-tag purple">数字正交下变频</span>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-title"><span class="icon">💻</span>9.1 软件无线电的基本概念</div>
+
+      <div class="box box-blue">
+        <strong>一句话定义</strong>：用<strong>软件（DSP程序）代替硬件电路</strong>实现无线电的调制、解调、滤波、信道编解码等功能。改变通信标准只需更换软件，不需重新设计硬件。
+      </div>
+
+      <h3>为什么要软件无线电？</h3>
+      <ul>
+        <li>现代通信标准层出不穷（2G/3G/4G/5G/WiFi/蓝牙…），传统硬件无线电每种标准需要专用芯片</li>
+        <li>SDR用一套通用硬件前端 + 可编程DSP，通过软件切换支持多种标准</li>
+        <li>典型应用：军用多波段电台、认知无线电、业余无线电爱好者的SDR接收机（RTL-SDR）</li>
+      </ul>
+
+      <h3>SDR的硬件架构</h3>
+      <table class="compare">
+        <tr><th>架构</th><th>ADC位置</th><th>优缺点</th></tr>
+        <tr>
+          <td><strong>理想SDR</strong></td>
+          <td>紧靠天线（直接对射频数字化）</td>
+          <td>最大灵活性；但ADC采样率需达到GHz，目前技术难以实现</td>
+        </tr>
+        <tr>
+          <td><strong>中频SDR</strong></td>
+          <td>在中频（IF）后</td>
+          <td>ADC采样率要求降低（数十MHz），实用可行；大多数SDR设备采用此方案</td>
+        </tr>
+        <tr>
+          <td><strong>基带SDR</strong></td>
+          <td>在模拟基带后</td>
+          <td>ADC采样率最低（几MHz），但模拟处理不可编程，灵活性最差</td>
+        </tr>
+      </table>
+
+      <h3>数字正交下变频（DDC）</h3>
+      <p>数字域中的"混频器"：用数字NCO（数控振荡器）产生 cos(nω<sub>c</sub>) 和 sin(nω<sub>c</sub>) 分别与输入数字信号相乘，得到 I 路和 Q 路，再经数字低通滤波器降采样，即得到正交基带信号。</p>
+      <p>优点：频率精度高（频率合成精度取决于NCO位数），无模拟电路的I/Q不平衡问题（数字完全对称）。</p>
+    </div>
+
+    <div class="sec">
+      <div class="sec-title"><span class="icon">🔮</span>9.2 SDR的发展与认知无线电</div>
+      <ul>
+        <li><strong>认知无线电（Cognitive Radio）</strong>：在SDR基础上，增加感知功能——设备能"感知"周围频谱使用情况，自动选择空闲频段工作，提高频谱利用率。</li>
+        <li><strong>FPGA与DSP</strong>：高速信号处理用FPGA（并行计算，延迟低），复杂算法用DSP或通用CPU（灵活性高）。</li>
+        <li>典型SDR平台：USRP（Ettus Research）、HackRF、RTL-SDR（廉价接收机）。</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════ 总结 ══════════════════ -->
+<div class="chapter" style="background:linear-gradient(135deg,#eff6ff,#f5f3ff)">
+  <div class="ch-header">
+    <div class="ch-num" style="background:linear-gradient(135deg,#1d4ed8,#7c3aed);width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;flex-shrink:0">✦</div>
+    <div class="ch-meta">
+      <h2>全书核心公式速查表</h2>
+      <p>考试最后翻的那页——把这里背熟了，计算题稳了</p>
+    </div>
+  </div>
+  <div class="ch-body">
+
+    <table class="compare">
+      <tr><th>章节/知识点</th><th>核心公式</th><th>说明</th></tr>
+      <tr>
+        <td>谐振频率</td>
+        <td><code>f₀ = 1/(2π√LC)</code></td>
+        <td>串/并联谐振均适用（高Q近似）</td>
+      </tr>
+      <tr>
+        <td>品质因数Q</td>
+        <td><code>Q = ω₀L/R = 1/(ω₀CR)</code></td>
+        <td>串联时R=回路串联电阻</td>
+      </tr>
+      <tr>
+        <td>并联谐振阻抗</td>
+        <td><code>R<sub>p</sub> = Q²r = Qω₀L</code></td>
+        <td>r=线圈等效串联电阻</td>
+      </tr>
+      <tr>
+        <td>通频带</td>
+        <td><code>BW = f₀/Q</code></td>
+        <td>-3dB带宽，Q越大带宽越窄</td>
+      </tr>
+      <tr>
+        <td>接入系数（抽头）</td>
+        <td><code>p = L₁/L 或 C/C₁；R'=R/p²</code></td>
+        <td>阻抗变换：从接入点看到全回路</td>
+      </tr>
+      <tr>
+        <td>级联噪声（Friis）</td>
+        <td><code>F<sub>总</sub>=F₁+(F₂-1)/G₁+(F₃-1)/(G₁G₂)</code></td>
+        <td>第一级最关键</td>
+      </tr>
+      <tr>
+        <td>m级单调谐带宽</td>
+        <td><code>BW<sub>m</sub>=BW₁·√(2^(1/m)-1)</code></td>
+        <td>级数越多带宽越窄</td>
+      </tr>
+      <tr>
+        <td>调幅指数</td>
+        <td><code>m<sub>a</sub>=(V<sub>max</sub>-V<sub>min</sub>)/(V<sub>max</sub>+V<sub>min</sub>)</code></td>
+        <td>0≤m<sub>a</sub>≤1</td>
+      </tr>
+      <tr>
+        <td>AM总功率</td>
+        <td><code>P<sub>T</sub>=P<sub>c</sub>(1+m<sub>a</sub>²/2)</code></td>
+        <td>m<sub>a</sub>=1时载波占2/3总功率</td>
+      </tr>
+      <tr>
+        <td>混频中频</td>
+        <td><code>f<sub>IF</sub>=|f<sub>RF</sub>-f<sub>LO</sub>|</code></td>
+        <td>镜像: f<sub>im</sub>=f<sub>RF</sub>±2f<sub>IF</sub></td>
+      </tr>
+      <tr>
+        <td>调频指数</td>
+        <td><code>m<sub>f</sub>=Δf/F</code></td>
+        <td>Δf=最大频偏，F=调制信号频率</td>
+      </tr>
+      <tr>
+        <td>Carson带宽</td>
+        <td><code>B<sub>FM</sub>=2(Δf+F)=2F(m<sub>f</sub>+1)</code></td>
+        <td>FM信号工程带宽</td>
+      </tr>
+      <tr>
+        <td>RC移相振荡频率</td>
+        <td><code>f₀=1/(2π√6·RC)</code></td>
+        <td>起振条件|A|≥29</td>
+      </tr>
+      <tr>
+        <td>导通角与效率</td>
+        <td><code>η=(1/2)·(α₁/α₀)·ξ</code></td>
+        <td>ξ=V<sub>cm</sub>/V<sub>CC</sub>为电压利用系数</td>
+      </tr>
+    </table>
+
+    <hr class="sep">
+
+    <div class="box box-purple" style="margin-top:16px">
+      <strong>最后的学习建议</strong>：这门课的知识点彼此高度相关。建议在考前做一遍"信号流"练习——用一张A4纸，从天线接收信号开始，画出完整的超外差接收机流程，标上每个节点的信号频率、幅度状态，以及每个模块（LNA、混频器、IF放大、鉴频/检波、AGC、AFC、PLL）在做什么。能把这张图画明白，这门课的知识网络就通了。加油姐姐大人！🌸
+    </div>
+
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<a class="back-top" href="#top" title="回到顶部">↑</a>
+
+</body>
+</html>
